@@ -177,7 +177,7 @@
           <div class="audiovisual__reels">
             <figure class="reel">
               <div class="reel__marco">
-                <video class="reel__video" controls playsinline preload="metadata" width="720" height="1280" poster="img/producc_audiovisual_01_poster.jpg" aria-label="Reel de producción audiovisual 01">
+                <video class="reel__video" controls muted playsinline preload="auto" width="720" height="1280" poster="img/producc_audiovisual_01_poster.jpg" aria-label="Reel de producción audiovisual 01">
                   <source src="img/producc_audiovisual_01.mp4" type="video/mp4">
                   Tu navegador no admite la reproducción de vídeo.
                 </video>
@@ -186,7 +186,7 @@
             </figure>
             <figure class="reel">
               <div class="reel__marco">
-                <video class="reel__video" controls playsinline preload="metadata" width="720" height="1152" poster="img/producc_audiovisual_02_poster.jpg" aria-label="Reel de producción audiovisual 02">
+                <video class="reel__video" controls muted playsinline preload="auto" width="720" height="1152" poster="img/producc_audiovisual_02_poster.jpg" aria-label="Reel de producción audiovisual 02">
                   <source src="img/producc_audiovisual_02.mp4" type="video/mp4">
                   Tu navegador no admite la reproducción de vídeo.
                 </video>
@@ -232,5 +232,24 @@
       <p class="pie__copy">© Oasis Promotions · Agencia de marketing</p>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      const videos = Array.from(document.querySelectorAll(".reel__video"));
+      if (!videos.length) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const reproducir = (indice) => {
+        const video = videos[indice];
+        const siguiente = (indice + 1) % videos.length;
+        video.muted = true;
+        video.currentTime = 0;
+        video.play().catch(() => {});
+        video.onended = () => reproducir(siguiente);
+      };
+
+      reproducir(0);
+    })();
+  </script>
 </body>
 </html>
