@@ -7,10 +7,8 @@ con HTML semántico y CSS, sin frameworks ni dependencias de JavaScript.
 
 - `index.html`: inicio, presentación de la agencia, servicios destacados y
   llamadas a la acción.
-- `servicios.html`: catálogo de servicios, detalle de gestión de redes y
-  producción audiovisual, y secciones completas de Gestión de Redes Sociales
-  (`#gestion-redes`), Producción audiovisual (`#produccion-audiovisual`) y
-  Diseño de identidad visual (`#diseno-identidad`).
+- `servicios.html`: catálogo de servicios y detalle de gestión de redes y
+  producción audiovisual.
 - `nosotros.html`: presentación de la agencia y su enfoque de trabajo.
 - `contacto.html`: correo, teléfono y perfil oficial de Instagram. Los datos
   de contacto figuran como «Dato por confirmar» a la espera de los datos
@@ -36,20 +34,6 @@ con HTML semántico y CSS, sin frameworks ni dependencias de JavaScript.
 - Iconos SVG locales en `img/` en azul oscuro (`#091E2D`), incrustados como
   `<img>` para que funcionen también al abrir los archivos con `file://`.
   Modificadores `icono--diagonal` e `icono--derecha` para las flechas.
-- La sección de Gestión de Redes Sociales incluye la imagen
-  `img/seccion_redes_00.png` junto a las fichas de Facebook, Instagram y
-  WhatsApp, cada una con su icono de marca.
-- La sección de Producción audiovisual (`#produccion-audiovisual`) muestra dos
-  reels en formato vertical con controles nativos y pósteres ligeros
-  (`producc_audiovisual_01.mp4` y `producc_audiovisual_02.mp4`). Se reproducen
-  automáticamente en silencio, primero el 01 y después el 02 (hasta el segundo
-  22) en bucle, salvo con `prefers-reduced-motion`. La imagen de redes y los
-  reels llevan sombra para dar profundidad.
-- La sección de Diseño de identidad visual incluye la lista de entregables y
-  un carrusel infinito con las ocho piezas `identidad_01.png` a
-  `identidad_08.png`, mostrando cuatro a la vez en escritorio y tablet (dos en
-  móvil), con bordes suavizados y sombras limpias. Se detiene con
-  `prefers-reduced-motion`.
 - `scripts/prepare_assets.py` regenera los logotipos (completos y compactos),
   sus variantes de color y el favicon a partir de `visual/Logo sin fondos.png`.
 - El arte del hero incluye una tarjeta flotante «Contenido» con el icono SVG
@@ -64,8 +48,6 @@ con HTML semántico y CSS, sin frameworks ni dependencias de JavaScript.
 
 ## Servidores MCP
 
-- `.mcp.json` configura Figma y Context7 para Copilot, usando los servidores
-  remotos oficiales y sin guardar credenciales.
 - `opencode.json` configura Context7 para OpenCode. Las credenciales OAuth se
   guardan fuera del proyecto.
 - Al cargar la configuración, completa la autorización OAuth que solicite cada
@@ -111,24 +93,28 @@ Oasis/
 │   ├── icon-marketing.svg
 │   ├── icon-mail.svg
 │   ├── icon-phone.svg
-│   ├── icon-instagram.svg
-│   ├── icon-facebook.svg
-│   ├── icon-whatsapp.svg
-│   ├── seccion_redes_00.png
-│   ├── producc_audiovisual_01.mp4
-│   ├── producc_audiovisual_01_poster.jpg
-│   ├── producc_audiovisual_02.mp4
-│   ├── producc_audiovisual_02_poster.jpg
-│   ├── identidad_01.png
-│   ├── identidad_02.png
-│   ├── identidad_03.png
-│   ├── identidad_04.png
-│   ├── identidad_05.png
-│   ├── identidad_06.png
-│   ├── identidad_07.png
-│   └── identidad_08.png
+│   └── icon-instagram.svg
 └── visual/
     ├── Logo sin fondos.png
     ├── Logo sin fondos2.png
     └── visual-marca.jpeg
 ```
+
+## servicios
+Gestión integral de redes sociales
+Planificamos, producimos y publicamos contenido para tus redes sociales. Analizamos tu audiencia, definimos una estrategia según tus objetivos y editamos contenido adaptado a los formatos y tendencias de cada plataforma.
+Visitamos tu negocio dos veces al mes para planificar el contenido.
+    • Facebook. Realizamos de 3 a 4 publicaciones semanales y compartimos contenido en más de 60 grupos relevantes.
+    • Instagram. Realizamos de 3 a 4 publicaciones semanales y publicamos 3 historias diarias.
+    • WhatsApp. Compartimos contenido en grupos relevantes. Si tu negocio lo necesita, creamos un grupo propio y lo actualizamos por las mañanas. 
+
+## Producción audiovisual
+Planificamos, grabamos y editamos reels y videos promocionales según tus objetivos y tu audiencia. Adaptamos cada pieza a los formatos de las plataformas donde se publicará.
+
+## Diseño de identidad visual
+Definimos los elementos visuales que permiten reconocer tu marca en los materiales de tu negocio.
+    • Diseño de logotipo
+    • Paleta de colores
+    • Tipografías
+    • Elementos gráficos
+    • Aplicaciones en soportes como tarjetas y papelería
