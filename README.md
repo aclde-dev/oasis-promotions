@@ -8,8 +8,9 @@ con HTML semántico y CSS, sin frameworks ni dependencias de JavaScript.
 - `index.html`: inicio, presentación de la agencia, servicios destacados y
   llamadas a la acción.
 - `servicios.html`: catálogo de servicios, detalle de gestión de redes y
-  producción audiovisual, y sección completa de Gestión de Redes Sociales
-  (Facebook, Instagram y WhatsApp) con el ancla `#gestion-redes`.
+  producción audiovisual, y secciones completas de Gestión de Redes Sociales
+  (`#gestion-redes`), Producción audiovisual (`#produccion-audiovisual`) y
+  Diseño de identidad visual (`#diseno-identidad`).
 - `nosotros.html`: presentación de la agencia y su enfoque de trabajo.
 - `contacto.html`: correo, teléfono y perfil oficial de Instagram. Los datos
   de contacto figuran como «Dato por confirmar» a la espera de los datos
@@ -44,6 +45,10 @@ con HTML semántico y CSS, sin frameworks ni dependencias de JavaScript.
   automáticamente en silencio, primero el 01 y después el 02 (hasta el segundo
   22) en bucle, salvo con `prefers-reduced-motion`. La imagen de redes y los
   reels llevan sombra para dar profundidad.
+- La sección de Diseño de identidad visual incluye la lista de entregables y
+  un carrusel infinito con las ocho piezas `identidad_01.png` a
+  `identidad_08.png`, mostrando cuatro a la vez en escritorio (tres en tablet y
+  dos en móvil). Se detiene con `prefers-reduced-motion`.
 - `scripts/prepare_assets.py` regenera los logotipos (completos y compactos),
   sus variantes de color y el favicon a partir de `visual/Logo sin fondos.png`.
 - El arte del hero incluye una tarjeta flotante «Contenido» con el icono SVG
@@ -112,7 +117,15 @@ Oasis/
 │   ├── producc_audiovisual_01.mp4
 │   ├── producc_audiovisual_01_poster.jpg
 │   ├── producc_audiovisual_02.mp4
-│   └── producc_audiovisual_02_poster.jpg
+│   ├── producc_audiovisual_02_poster.jpg
+│   ├── identidad_01.png
+│   ├── identidad_02.png
+│   ├── identidad_03.png
+│   ├── identidad_04.png
+│   ├── identidad_05.png
+│   ├── identidad_06.png
+│   ├── identidad_07.png
+│   └── identidad_08.png
 └── visual/
     ├── Logo sin fondos.png
     ├── Logo sin fondos2.png

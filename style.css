@@ -1057,6 +1057,103 @@ ol {
   color: var(--pizarra);
 }
 
+/* Diseño de identidad visual */
+.identidad__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 28px;
+}
+
+.identidad__resumen {
+  display: flex;
+  align-items: center;
+  padding: 30px 30px 32px;
+  border-radius: var(--radio-grande);
+  background-color: var(--fondo-cielo);
+}
+
+.identidad__texto {
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--pizarra);
+}
+
+.identidad__lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-content: center;
+}
+
+.identidad__item-lista {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--tinta);
+  box-shadow: 0 6px 16px rgba(9, 30, 45, 0.04);
+}
+
+.identidad__item-lista--ancha {
+  grid-column: 1 / -1;
+}
+
+.identidad__marca {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--azul);
+  box-shadow: 0 0 0 4px rgba(3, 190, 253, 0.16);
+}
+
+.identidad__carrusel {
+  --carrusel-gap: 20px;
+  --carrusel-slots: 4;
+  overflow: hidden;
+  padding-block: 10px 26px;
+  margin-top: -10px;
+}
+
+.identidad__pista {
+  display: flex;
+  width: max-content;
+  animation: identidad-carrusel 40s linear infinite;
+  will-change: transform;
+}
+
+.identidad__slide {
+  flex: none;
+  width: calc((min(var(--ancho), 100vw - 2 * var(--margen)) - (var(--carrusel-slots) - 1) * var(--carrusel-gap)) / var(--carrusel-slots));
+  margin: 0 var(--carrusel-gap) 0 0;
+  overflow: hidden;
+  border-radius: var(--radio-grande);
+  background-color: var(--blanco);
+  box-shadow: 0 22px 44px rgba(9, 30, 45, 0.16), 0 8px 18px rgba(9, 30, 45, 0.08);
+}
+
+.identidad__slide img {
+  width: 100%;
+  height: auto;
+}
+
+@keyframes identidad-carrusel {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* --------------------------------------------------------------------------
    9. Llamada a la acción (banda amarilla)
    -------------------------------------------------------------------------- */
@@ -1464,6 +1561,10 @@ ol {
   .rejilla--4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .identidad__carrusel {
+    --carrusel-slots: 3;
+  }
 }
 
 @media (max-width: 900px) {
@@ -1492,6 +1593,10 @@ ol {
   .audiovisual__reels {
     justify-self: center;
     max-width: 520px;
+  }
+
+  .identidad__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1783,6 +1888,35 @@ ol {
     border-radius: 16px;
   }
 
+  .identidad__resumen {
+    padding: 22px 20px 24px;
+  }
+
+  .identidad__texto {
+    font-size: 16px;
+  }
+
+  .identidad__lista {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .identidad__item-lista {
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+
+  .identidad__carrusel {
+    --carrusel-gap: 12px;
+    --carrusel-slots: 2;
+    padding-block: 8px 20px;
+    margin-top: -8px;
+  }
+
+  .identidad__slide {
+    border-radius: 16px;
+  }
+
   /* CTA */
   .cta {
     padding-block: 48px;
@@ -1957,5 +2091,9 @@ ol {
 
   .hero-arte__titulo span:first-child {
     opacity: 1;
+  }
+
+  .identidad__pista {
+    animation: none;
   }
 }
