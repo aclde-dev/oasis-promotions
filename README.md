@@ -47,8 +47,9 @@ con HTML semántico y CSS, sin frameworks ni dependencias de JavaScript.
   reels llevan sombra para dar profundidad.
 - La sección de Diseño de identidad visual incluye la lista de entregables y
   un carrusel infinito con las ocho piezas `identidad_01.png` a
-  `identidad_08.png`, mostrando cuatro a la vez en escritorio (tres en tablet y
-  dos en móvil). Se detiene con `prefers-reduced-motion`.
+  `identidad_08.png`, mostrando cuatro a la vez en escritorio y tablet (dos en
+  móvil), con bordes suavizados y sombras limpias. Se detiene con
+  `prefers-reduced-motion`.
 - `scripts/prepare_assets.py` regenera los logotipos (completos y compactos),
   sus variantes de color y el favicon a partir de `visual/Logo sin fondos.png`.
 - El arte del hero incluye una tarjeta flotante «Contenido» con el icono SVG

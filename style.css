@@ -1116,11 +1116,15 @@ ol {
 }
 
 .identidad__carrusel {
-  --carrusel-gap: 20px;
+  --carrusel-gap: 24px;
   --carrusel-slots: 4;
+  --carrusel-pad: 22px;
+  width: calc(100% + 2 * var(--carrusel-pad));
   overflow: hidden;
-  padding-block: 10px 26px;
-  margin-top: -10px;
+  padding: 10px var(--carrusel-pad) 30px;
+  margin: -10px calc(-1 * var(--carrusel-pad)) 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--carrusel-pad), #000 calc(100% - var(--carrusel-pad)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--carrusel-pad), #000 calc(100% - var(--carrusel-pad)), transparent 100%);
 }
 
 .identidad__pista {
@@ -1137,12 +1141,13 @@ ol {
   overflow: hidden;
   border-radius: var(--radio-grande);
   background-color: var(--blanco);
-  box-shadow: 0 22px 44px rgba(9, 30, 45, 0.16), 0 8px 18px rgba(9, 30, 45, 0.08);
+  box-shadow: 0 22px 44px rgba(9, 30, 45, 0.15), 0 8px 18px rgba(9, 30, 45, 0.08), inset 0 0 0 1px rgba(9, 30, 45, 0.05);
 }
 
 .identidad__slide img {
   width: 100%;
-  height: auto;
+  aspect-ratio: 709 / 881;
+  object-fit: cover;
 }
 
 @keyframes identidad-carrusel {
@@ -1561,10 +1566,6 @@ ol {
   .rejilla--4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .identidad__carrusel {
-    --carrusel-slots: 3;
-  }
 }
 
 @media (max-width: 900px) {
@@ -1907,10 +1908,11 @@ ol {
   }
 
   .identidad__carrusel {
-    --carrusel-gap: 12px;
+    --carrusel-gap: 20px;
     --carrusel-slots: 2;
-    padding-block: 8px 20px;
-    margin-top: -8px;
+    --carrusel-pad: 12px;
+    padding: 8px var(--carrusel-pad) 22px;
+    margin: -8px calc(-1 * var(--carrusel-pad)) 0;
   }
 
   .identidad__slide {
