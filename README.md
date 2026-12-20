@@ -3,6 +3,10 @@
 Sitio web multipágina para la agencia creativa Oasis Promotions. Está hecho
 con HTML semántico y CSS, sin frameworks ni dependencias de JavaScript.
 
+> **Estado:** en preparación. Los assets de marca y los tokens de diseño ya
+> están listos, pero las páginas HTML descritas abajo todavía no se han
+> maquetado.
+
 ## Páginas
 
 - `index.html`: inicio, presentación de la agencia, servicios destacados y
@@ -17,12 +21,18 @@ con HTML semántico y CSS, sin frameworks ni dependencias de JavaScript.
 - Colores de marca definidos como variables CSS en `:root`.
 - Tipografías Playfair Display e Inter, cargadas desde Google Fonts.
 - Diseño adaptable a móvil y escritorio.
-- Paleta visual de marca (azul `#03BEFD`, amarillo `#FBE693` y blanco) y
-  logotipo actualizado en `visual/`.
+- Paleta visual de marca (azul `#03BEFD`, amarillo `#FFD248` y blanco),
+  definida como variables CSS en `style.css`. Los originales del logotipo
+  están en `visual/` y las versiones optimizadas en `img/`: blanca para
+  fondos azules u oscuros, y azul y oscura para fondos claros.
 - Jerarquía de color: blanco para dar aire al contenido, azul para identidad y
   llamadas principales, amarillo para acentos; negro se reserva para texto
   legible y detalles puntuales.
-- Iconos SVG de servicios y navegación guardados localmente en `img/`.
+- Iconos SVG de servicios y navegación guardados localmente en `img/`, con
+  `stroke="currentColor"` para heredar el color del texto. El favicon está en
+  `img/favicon.png`.
+- `scripts/prepare_assets.py` regenera los logos optimizados y el favicon a
+  partir de `visual/Logo sin fondos.png`.
 - El arte del hero incluye una tarjeta de contenido flotante con el icono SVG
   local `icon-content.svg`; la animación se detiene si se prefiere movimiento
   reducido y la tarjeta se oculta en pantallas pequeñas.
@@ -33,10 +43,14 @@ con HTML semántico y CSS, sin frameworks ni dependencias de JavaScript.
 
 ## Servidores MCP
 
-- `.mcp.json` configura Figma y Context7 para este proyecto, usando los
-  servidores remotos oficiales y sin guardar credenciales.
-- Al cargar la configuración en Copilot, inicia los servidores y completa la
-  autorización OAuth que solicite cada servicio.
+- `.mcp.json` configura Figma y Context7 para Copilot, usando los servidores
+  remotos oficiales y sin guardar credenciales.
+- `opencode.json` configura Context7 para OpenCode. Las credenciales OAuth se
+  guardan fuera del proyecto.
+- Al cargar la configuración, completa la autorización OAuth que solicite cada
+  servicio. El servidor remoto de Figma puede responder con error 451 según la
+  ubicación de la red; en ese caso hay que usar el servidor local de Figma
+  Desktop o exportar los diseños como imágenes.
 
 ## Ejecutar localmente
 
@@ -47,14 +61,19 @@ tipografías de Google Fonts.
 ## Archivos
 
 ```text
-landing-page/
-├── index.html
-├── .mcp.json
-├── servicios.html
-├── nosotros.html
-├── contacto.html
-├── style.css
+Oasis/
+├── README.md
+├── .gitignore
+├── .mcp.json           # MCP para Copilot (Figma y Context7)
+├── opencode.json       # MCP para OpenCode (Context7)
+├── style.css           # tokens de diseño (pendiente de maquetar)
+├── scripts/
+│   └── prepare_assets.py
 ├── img/
+│   ├── favicon.png
+│   ├── logo-oasis-blanco.png
+│   ├── logo-oasis-azul.png
+│   ├── logo-oasis-oscuro.png
 │   ├── icon-arrow-right.svg
 │   ├── icon-content.svg
 │   ├── icon-social-management.svg
@@ -65,5 +84,5 @@ landing-page/
 │   ├── Logo sin fondos.png
 │   ├── Logo sin fondos2.png
 │   └── visual-marca.jpeg
-└── README.md
+└── (pendiente: index.html, servicios.html, nosotros.html, contacto.html)
 ```

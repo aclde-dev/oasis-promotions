@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Oasis Promotions — Tokens de diseño
+   Por ahora solo contiene las variables de marca. Los estilos de las páginas
+   se añadirán aquí cuando se maquete.
+   ========================================================================== */
+
+:root {
+  /* Colores de marca */
+  --azul: #03befd;
+  --amarillo: #ffd248; /* amarillo real del logotipo; la lámina impresa indica #FBE693 */
+  --blanco: #ffffff;
+  --negro: #171717;
+
+  /* Colores de apoyo */
+  --texto: var(--negro);
+  --texto-suave: #555555;
+  --fondo: var(--blanco);
+
+  /* Tipografías */
+  --fuente-titulos: "Playfair Display", Georgia, serif;
+  --fuente-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Formas */
+  --radio: 16px;
+  --radio-pequeno: 8px;
+}
