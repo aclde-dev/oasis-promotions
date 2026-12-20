@@ -1,26 +1,1677 @@
 /* ==========================================================================
-   Oasis Promotions — Tokens de diseño
-   Por ahora solo contiene las variables de marca. Los estilos de las páginas
-   se añadirán aquí cuando se maquete.
+   Oasis Promotions — Hoja de estilos
+   HTML semántico + CSS. Sin frameworks ni dependencias de JavaScript.
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. Tokens de diseño
+   -------------------------------------------------------------------------- */
 :root {
   /* Colores de marca */
   --azul: #03befd;
-  --amarillo: #ffd248; /* amarillo real del logotipo; la lámina impresa indica #FBE693 */
+  --amarillo: #fbe693;        /* superficies y acentos (según el diseño) */
+  --amarillo-logo: #ffd248;   /* amarillo real del logotipo */
   --blanco: #ffffff;
-  --negro: #171717;
+  --tinta: #091e2d;           /* texto principal y fondos oscuros */
 
   /* Colores de apoyo */
-  --texto: var(--negro);
-  --texto-suave: #555555;
+  --pizarra: #425864;         /* texto secundario sobre fondos claros */
+  --hielo: #bddfeb;           /* texto secundario sobre fondos oscuros */
+  --cielo: #9ce8ff;           /* etiquetas y números sobre fondos oscuros */
+  --texto: var(--tinta);
   --fondo: var(--blanco);
+  --fondo-suave: #f7fafa;
+  --fondo-cielo: #effaff;
+  --borde: #d6e3e8;
+  --tarjeta-oscura: #123343;
+  --numero-tarjeta: #7b8c95;
 
   /* Tipografías */
-  --fuente-titulos: "Playfair Display", Georgia, serif;
+  --fuente-titulos: "Playfair Display", Georgia, "Times New Roman", serif;
   --fuente-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Formas */
+  /* Formas y medidas */
   --radio: 16px;
-  --radio-pequeno: 8px;
+  --radio-grande: 24px;
+  --radio-pequeno: 10px;
+  --ancho: 1296px;
+  --margen: 24px;
+  --transicion: 0.25s ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--texto);
+  background-color: var(--fondo);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Utilidades
+   -------------------------------------------------------------------------- */
+.contenedor {
+  width: min(var(--ancho), 100% - 2 * var(--margen));
+  margin-inline: auto;
+}
+
+.saltar {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--tinta);
+  color: var(--blanco);
+  border-radius: 0 0 var(--radio-pequeno) 0;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.saltar:focus {
+  left: 0;
+}
+
+/* Etiqueta pequeña en mayúsculas */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pizarra);
+}
+
+/* Iconos: SVG locales en color azul oscuro */
+.icono {
+  display: inline-block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  transition: transform var(--transicion);
+}
+
+/* --------------------------------------------------------------------------
+   4. Botones
+   -------------------------------------------------------------------------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radio-pequeno);
+  font-family: var(--fuente-texto);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--tinta);
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color var(--transicion), border-color var(--transicion),
+    transform var(--transicion), box-shadow var(--transicion);
+}
+
+.boton .icono {
+  width: 20px;
+  height: 20px;
+}
+
+.boton--azul {
+  background-color: var(--azul);
+}
+
+.boton--azul:hover {
+  background-color: #2cc9ff;
+  box-shadow: 0 10px 24px rgba(3, 190, 253, 0.28);
+}
+
+.boton--contorno {
+  background-color: var(--blanco);
+  border-color: var(--borde);
+}
+
+.boton--contorno:hover {
+  border-color: var(--tinta);
+}
+
+.boton--blanco {
+  background-color: var(--blanco);
+}
+
+.boton--blanco:hover {
+  box-shadow: 0 10px 24px rgba(9, 30, 45, 0.14);
+}
+
+.boton--pequeno {
+  height: 44px;
+  padding: 0 16px;
+}
+
+.boton:hover {
+  transform: translateY(-2px);
+}
+
+.boton:hover .icono--diagonal {
+  transform: translate(2px, -2px);
+}
+
+.boton:hover .icono--derecha {
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   5. Cabecera
+   -------------------------------------------------------------------------- */
+.cabecera {
+  position: relative;
+  z-index: 10;
+  background-color: var(--blanco);
+  border-bottom: 1px solid var(--borde);
+}
+
+.cabecera__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 24px;
+  min-height: 80px;
+}
+
+.cabecera__logo {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cabecera__logo img {
+  width: auto;
+  height: 41px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav__enlace {
+  position: relative;
+  padding: 6px 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--pizarra);
+  text-decoration: none;
+  transition: color var(--transicion);
+}
+
+.nav__enlace:hover {
+  color: var(--tinta);
+}
+
+.nav__enlace--activo {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.nav__enlace--activo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 3px;
+  border-radius: 3px;
+  background-color: var(--azul);
+}
+
+.cabecera__accion {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+}
+
+.cabecera__marca {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--pizarra);
+}
+
+@media (min-width: 761px) {
+  .pagina-contacto .cabecera__inner {
+    min-height: 73px;
+  }
+
+  .pagina-contacto .cabecera__marca {
+    position: relative;
+    top: 1px;
+  }
+}
+
+.cabecera__etiqueta {
+  display: none;
+  align-items: center;
+  justify-self: end;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background-color: var(--fondo-cielo);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pizarra);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   6. Portada (inicio)
+   -------------------------------------------------------------------------- */
+.hero {
+  padding-block: 62px 61px;
+  background-color: var(--blanco);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 568px;
+  align-items: center;
+  gap: 60px;
+}
+
+.hero__contenido {
+  padding-bottom: 7px;
+}
+
+.hero__texto {
+  margin-top: 27px;
+  margin-bottom: 23px;
+  max-width: 680px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--pizarra);
+}
+
+.hero__titulo {
+  margin-top: 20px;
+  font-family: var(--fuente-titulos);
+  font-size: 93px;
+  font-weight: 500;
+  line-height: 1.11;
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+}
+
+.hero__titulo em {
+  font-style: italic;
+}
+
+.hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.hero__acciones .boton {
+  gap: 10px;
+  padding-inline: 17px;
+}
+
+/* Tarjeta gráfica del hero */
+.hero-arte {
+  position: relative;
+  justify-self: end;
+  width: 568px;
+  height: 536px;
+  border-radius: 28px;
+  background-color: var(--azul);
+  color: var(--tinta);
+  --anillos-centro: 80% 48%;
+  --anillos-aro: 46px;
+}
+
+.anillos {
+  background-image: repeating-radial-gradient(
+    circle at var(--anillos-centro, 80% 48%),
+    transparent 0,
+    transparent calc(var(--anillos-aro, 46px) - 1.5px),
+    rgba(9, 30, 45, 0.15) calc(var(--anillos-aro, 46px) - 1.5px),
+    rgba(9, 30, 45, 0.15) var(--anillos-aro, 46px)
+  );
+}
+
+.hero-arte__etiqueta {
+  position: absolute;
+  top: 24px;
+  left: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.hero-arte__etiqueta::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.hero-arte__panel {
+  position: absolute;
+  top: 103px;
+  left: 38px;
+  width: 425px;
+  height: 363px;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 28px 32px 27px;
+  border-radius: 24px;
+  background-color: var(--tinta);
+  color: var(--blanco);
+  box-shadow: 0 18px 40px rgba(9, 30, 45, 0.18);
+}
+
+.hero-arte__logo {
+  width: 206px;
+  height: auto;
+}
+
+.hero-arte__titulo {
+  position: relative;
+  height: 140px;
+  margin-top: 21px;
+  font-family: var(--fuente-titulos);
+  font-size: 62px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -0.005em;
+}
+
+.hero-arte__titulo span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.hero-arte__titulo span:first-child {
+  opacity: 1;
+}
+
+.hero-arte__pie {
+  margin-top: auto;
+}
+
+.hero-arte__linea {
+  height: 1px;
+  border: 0;
+  margin: 0 0 22px;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.hero-arte__pie-texto {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hielo);
+}
+
+.hero-arte__pastilla {
+  position: absolute;
+  right: 55px;
+  bottom: 106px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 130px;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background-color: var(--amarillo);
+  color: var(--tinta);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  box-shadow: 0 12px 26px rgba(9, 30, 45, 0.2);
+  animation: flotar 3.2s ease-in-out infinite alternate;
+}
+
+.hero-arte__pastilla .icono {
+  width: 22px;
+  height: 22px;
+}
+
+.hero-arte__folio {
+  position: absolute;
+  right: 30px;
+  bottom: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.11em;
+}
+
+@keyframes flotar {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Secciones
+   -------------------------------------------------------------------------- */
+.seccion {
+  padding-block: 82px 84px;
+}
+
+.seccion--suave {
+  background-color: var(--fondo-suave);
+}
+
+@media (min-width: 761px) {
+  .pagina-inicio .seccion--suave {
+    padding-block: 84px 83px;
+  }
+
+  .pagina-inicio .seccion--oscura {
+    padding-block: 85px 84px;
+  }
+
+  .pagina-servicios .seccion:not(.seccion--suave) {
+    padding-block: 84px 84px;
+  }
+
+  .pagina-servicios .seccion--suave {
+    padding-block: 85px 84px;
+  }
+
+  .pagina-nosotros .seccion:not(.seccion--suave) {
+    padding-block: 84px 82px;
+  }
+
+  .pagina-nosotros .seccion--suave .seccion__cabecera {
+    margin-bottom: 38px;
+  }
+
+  .pagina-contacto .seccion {
+    padding-block: 85px 83px;
+  }
+}
+
+.seccion--oscura {
+  background-color: var(--tinta);
+  color: var(--blanco);
+}
+
+.seccion__cabecera {
+  margin-bottom: 35px;
+}
+
+.seccion__cabecera .etiqueta {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+.seccion__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 53px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  color: var(--tinta);
+}
+
+.seccion__intro {
+  margin-top: 12px;
+  max-width: 760px;
+  font-size: 17px;
+  line-height: 1.58;
+  color: var(--pizarra);
+}
+
+.seccion--oscura .etiqueta {
+  color: var(--cielo);
+}
+
+.seccion--oscura .seccion__titulo {
+  color: var(--blanco);
+}
+
+.seccion--oscura .seccion__intro {
+  color: var(--hielo);
+}
+
+.rejilla {
+  display: grid;
+  gap: 24px;
+}
+
+.rejilla--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.rejilla--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rejilla--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rejilla--pasos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Tarjetas
+   -------------------------------------------------------------------------- */
+.tarjeta-servicio,
+.tarjeta-contacto {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 24px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.tarjeta-servicio {
+  padding: 22px 22px 23px;
+}
+
+.tarjeta-servicio:hover,
+.tarjeta-contacto:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(9, 30, 45, 0.08);
+}
+
+.tarjeta-servicio__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  margin-right: -5px;
+}
+
+.tarjeta__icono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--fondo-cielo);
+  color: var(--tinta);
+}
+
+.tarjeta__icono--amarillo {
+  background-color: var(--amarillo);
+}
+
+.tarjeta__icono .icono {
+  width: 20px;
+  height: 20px;
+}
+
+.tarjeta-servicio__num {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--numero-tarjeta);
+}
+
+.tarjeta-servicio__titulo,
+.tarjeta-contacto__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--tinta);
+}
+
+.tarjeta-servicio__titulo {
+  margin-bottom: 16px;
+}
+
+.tarjeta-servicio__texto {
+  font-size: 14px;
+  line-height: 1.57;
+  color: var(--pizarra);
+}
+
+/* Tarjetas de pasos (fondo oscuro) */
+.tarjeta-paso {
+  padding: 24px 24px 25px;
+  border-radius: var(--radio);
+  background-color: var(--tarjeta-oscura);
+  transition: transform var(--transicion), background-color var(--transicion);
+}
+
+.tarjeta-paso:hover {
+  transform: translateY(-4px);
+  background-color: #163c4e;
+}
+
+.tarjeta-paso__num {
+  display: block;
+  margin-bottom: 17px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--cielo);
+}
+
+.tarjeta-paso__titulo {
+  margin-bottom: 16px;
+  font-family: var(--fuente-titulos);
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--blanco);
+}
+
+.tarjeta-paso__texto {
+  font-size: 15px;
+  line-height: 1.53;
+  color: var(--hielo);
+}
+
+.tarjeta-paso--clara {
+  padding-bottom: 24px;
+  border: 1px solid var(--borde);
+  background-color: var(--blanco);
+}
+
+.tarjeta-paso--clara .tarjeta-paso__num {
+  margin-bottom: 18px;
+  color: var(--pizarra);
+}
+
+.tarjeta-paso--clara .tarjeta-paso__titulo {
+  margin-bottom: 17px;
+  color: var(--tinta);
+}
+
+.tarjeta-paso--clara .tarjeta-paso__texto {
+  color: var(--pizarra);
+}
+
+.tarjeta-paso--clara:hover {
+  background-color: var(--blanco);
+  box-shadow: 0 18px 36px rgba(9, 30, 45, 0.08);
+}
+
+/* Tarjetas de contacto */
+.tarjeta-contacto {
+  padding: 25px 24px 26px;
+}
+
+.tarjeta-contacto__icono {
+  width: 44px !important;
+  height: 44px !important;
+  margin-bottom: 17px;
+}
+
+.tarjeta-contacto__icono .icono {
+  width: 22px;
+  height: 22px;
+}
+
+.tarjeta-contacto__titulo {
+  margin-bottom: 15px;
+  font-size: 29px;
+}
+
+.tarjeta-contacto__texto {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--pizarra);
+}
+
+.tarjeta-contacto__linea {
+  height: 1px;
+  border: 0;
+  margin: 18px 0 16px;
+  background-color: var(--borde);
+}
+
+.tarjeta-contacto__dato {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--tinta);
+}
+
+/* Tarjetas de detalle de servicios */
+.tarjeta-detalle {
+  padding: 25px 24px 25px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+}
+
+.tarjeta-detalle__etiqueta {
+  display: block;
+  margin-bottom: 15px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pizarra);
+}
+
+.tarjeta-detalle__titulo {
+  margin-bottom: 16px;
+  font-family: var(--fuente-titulos);
+  font-size: 29.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--tinta);
+}
+
+.tarjeta-detalle__texto {
+  font-size: 15px;
+  line-height: 1.53;
+  color: var(--pizarra);
+}
+
+/* --------------------------------------------------------------------------
+   9. Llamada a la acción (banda amarilla)
+   -------------------------------------------------------------------------- */
+.cta {
+  padding-block: 52px 51px;
+  background-color: var(--blanco);
+}
+
+.cta__banda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 152px;
+  padding: 34px 39px 34px 38px;
+  border-radius: var(--radio-grande);
+  background-color: var(--amarillo);
+}
+
+.cta__etiqueta {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--tinta);
+}
+
+.cta__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 47px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  color: var(--tinta);
+}
+
+/* --------------------------------------------------------------------------
+   10. Hero de páginas interiores
+   -------------------------------------------------------------------------- */
+.hero-pagina {
+  padding-block: 70px 73px;
+}
+
+.hero-pagina--cielo {
+  background-color: var(--fondo-cielo);
+}
+
+.hero-pagina--oscuro {
+  background-color: var(--tinta);
+  color: var(--blanco);
+}
+
+.hero-pagina__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 384px;
+  align-items: start;
+  gap: 48px;
+}
+
+.hero-pagina__titulo {
+  margin-top: 20px;
+  margin-bottom: 22px;
+  font-family: var(--fuente-titulos);
+  font-size: 73px;
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+}
+
+.hero-pagina--oscuro .hero-pagina__titulo {
+  color: var(--blanco);
+}
+
+.hero-pagina__texto {
+  max-width: 860px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--pizarra);
+}
+
+.hero-pagina--oscuro .hero-pagina__texto {
+  color: var(--hielo);
+}
+
+.hero-pagina--oscuro .etiqueta {
+  color: var(--cielo);
+}
+
+.hero-pagina__arte {
+  position: relative;
+  justify-self: end;
+  width: 384px;
+  height: 270px;
+  margin-top: 15px;
+  padding: 13px 21px 18px 23px;
+  border-radius: 22px;
+  color: var(--tinta);
+  --anillos-centro: 74% 52%;
+  --anillos-aro: 38px;
+}
+
+.hero-pagina__arte--azul {
+  background-color: var(--azul);
+}
+
+.hero-pagina__arte--amarillo {
+  background-color: var(--amarillo);
+  --anillos-centro: 74% 52%;
+}
+
+.hero-pagina__arte-etiqueta {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hero-pagina__palabra {
+  position: absolute;
+  left: 22px;
+  top: 101px;
+  font-family: var(--fuente-titulos);
+  font-size: 84px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+/* --------------------------------------------------------------------------
+   11. Nosotros: manifiesto en dos columnas
+   -------------------------------------------------------------------------- */
+.manifiesto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 54px;
+  align-items: start;
+}
+
+.manifiesto__izquierda .etiqueta {
+  display: block;
+  margin-bottom: 11px;
+}
+
+.manifiesto__titulo {
+  max-width: 600px;
+  font-family: var(--fuente-titulos);
+  font-size: 52.5px;
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: 0;
+  color: var(--tinta);
+}
+
+.manifiesto__texto {
+  padding-top: 40px;
+  display: grid;
+  gap: 17px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--pizarra);
+}
+
+@media (min-width: 761px) {
+  .manifiesto__texto p:first-child {
+    font-size: 19px;
+    line-height: 1.52;
+    letter-spacing: -0.006em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. Cierre de contacto (preguntas + pie)
+   -------------------------------------------------------------------------- */
+.cierre {
+  padding-top: 60px;
+  background-color: var(--tinta);
+  color: var(--blanco);
+}
+
+@media (min-width: 761px) {
+  .cierre__izquierda,
+  .cierre__grid > div {
+    padding-top: 1px;
+  }
+}
+
+.cierre__grid {
+  display: grid;
+  grid-template-columns: 52% minmax(0, 1fr);
+  gap: 27px;
+  align-items: start;
+  padding-bottom: 60px;
+}
+
+.cierre .etiqueta {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--cielo);
+}
+
+.cierre__titulo {
+  margin-top: 12px;
+  font-family: var(--fuente-titulos);
+  font-size: 52px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: 0;
+  color: var(--blanco);
+}
+
+.cierre__pasos {
+  display: grid;
+  gap: 13px;
+}
+
+.cierre__paso {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--blanco);
+}
+
+.cierre__num {
+  flex: none;
+  min-width: 16px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--cielo);
+}
+
+/* --------------------------------------------------------------------------
+   13. Pie de página
+   -------------------------------------------------------------------------- */
+.pie {
+  padding-block: 45px 46px;
+  background-color: var(--tinta);
+  color: var(--blanco);
+}
+
+@media (min-width: 761px) {
+  .pagina-inicio .pie,
+  .pagina-contacto .pie {
+    padding-top: 46px;
+  }
+}
+
+.pie__superior {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.pie__logo img {
+  width: 146px;
+  height: auto;
+}
+
+.pie__nombre {
+  margin-top: 11px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--hielo);
+}
+
+.pie__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 0;
+}
+
+.pie__nav a {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--blanco);
+  text-decoration: none;
+  transition: color var(--transicion);
+}
+
+.pie__nav a:hover {
+  color: var(--azul);
+}
+
+.pie__linea {
+  height: 1px;
+  border: 0;
+  margin: 22px 0 24px;
+  background-color: var(--tarjeta-oscura);
+}
+
+.pie__copy {
+  font-size: 11.5px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--hielo);
+}
+
+/* --------------------------------------------------------------------------
+   14. Animación de la tarjeta del hero (solo con movimiento permitido)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-arte__titulo span {
+    animation: turnar 12s infinite;
+  }
+
+  .hero-arte__titulo span:nth-child(1) {
+    animation-delay: 0s;
+  }
+
+  .hero-arte__titulo span:nth-child(2) {
+    animation-delay: 4s;
+  }
+
+  .hero-arte__titulo span:nth-child(3) {
+    animation-delay: 8s;
+  }
+}
+
+@keyframes turnar {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  5% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  35% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. Adaptación a tablet
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) 470px;
+    gap: 40px;
+  }
+
+  .hero__titulo {
+    font-size: 76px;
+  }
+
+  .hero-arte {
+    width: 470px;
+    height: 444px;
+  }
+
+  .hero-arte__panel {
+    top: 86px;
+    left: 32px;
+    width: 351px;
+    height: 300px;
+    padding: 26px 22px 24px 22px;
+  }
+
+  .hero-arte__logo {
+    width: 175px;
+  }
+
+  .hero-arte__titulo {
+    height: 112px;
+    font-size: 49px;
+  }
+
+  .hero-arte__pastilla {
+    right: 44px;
+    bottom: 88px;
+  }
+
+  .hero-pagina__grid {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 40px;
+  }
+
+  .hero-pagina__titulo {
+    font-size: 60px;
+  }
+
+  .hero-pagina__arte {
+    width: 340px;
+    height: 240px;
+  }
+
+  .hero-pagina__palabra {
+    font-size: 62px;
+  }
+
+  .rejilla--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-arte__pastilla {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   16. Adaptación a móvil
+   -------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  :root {
+    --margen: 24px;
+  }
+
+  /* Cabecera en dos filas */
+  .cabecera__inner {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo etiqueta"
+      "nav nav";
+    align-items: center;
+    row-gap: 4px;
+    min-height: 0;
+    padding: 10px 0 12px;
+  }
+
+  .cabecera__logo {
+    grid-area: logo;
+  }
+
+  .cabecera__logo img {
+    height: 30px;
+  }
+
+  .cabecera__etiqueta {
+    grid-area: etiqueta;
+    display: inline-flex;
+  }
+
+  .pagina-contacto .cabecera__etiqueta {
+    display: none;
+  }
+
+  .cabecera__accion {
+    display: none;
+  }
+
+  .nav {
+    grid-area: nav;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .nav__enlace {
+    padding: 4px 0;
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .nav__enlace--activo {
+    font-weight: 600;
+  }
+
+  .nav__enlace--activo::after {
+    bottom: -4px;
+    height: 2.5px;
+    right: auto;
+    width: 18px;
+  }
+
+  /* Portada */
+  .hero {
+    padding-block: 48px;
+  }
+
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .hero__texto {
+    margin-top: 16px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    line-height: 1.56;
+  }
+
+  .hero__titulo {
+    font-size: 52px;
+    line-height: 1.12;
+  }
+
+  .hero__acciones {
+    gap: 10px;
+  }
+
+  .hero__acciones .boton {
+    padding: 0 16px;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .hero-arte {
+    justify-self: stretch;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 342 / 298;
+    border-radius: 22px;
+    --anillos-aro: 38px;
+  }
+
+  .hero-arte__etiqueta {
+    top: 18px;
+    left: 18px;
+    font-size: 9px;
+  }
+
+  .hero-arte__panel {
+    top: 49px;
+    left: 20px;
+    right: 45px;
+    width: auto;
+    height: auto;
+    bottom: 40px;
+    padding: 18px 18px 16px;
+    border-radius: 18px;
+  }
+
+  .hero-arte__logo {
+    width: 126px;
+  }
+
+  .hero-arte__titulo {
+    height: 76px;
+    margin-top: 14px;
+    font-size: 34px;
+    line-height: 1.1;
+  }
+
+  .hero-arte__linea {
+    margin-bottom: 10px;
+  }
+
+  .hero-arte__pie-texto {
+    font-size: 9px;
+  }
+
+  .hero-arte__pastilla,
+  .hero-arte__folio {
+    display: none;
+  }
+
+  /* Secciones */
+  .seccion {
+    padding-block: 48px;
+  }
+
+  .seccion__cabecera {
+    margin-bottom: 26px;
+  }
+
+  .seccion__cabecera .etiqueta {
+    margin-bottom: 12px;
+  }
+
+  .seccion__titulo {
+    font-size: 34px;
+    line-height: 1.15;
+  }
+
+  .seccion__intro {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.56;
+  }
+
+  .rejilla,
+  .rejilla--4,
+  .rejilla--3,
+  .rejilla--2,
+  .rejilla--pasos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .rejilla--pasos {
+    gap: 14px;
+  }
+
+  .tarjeta-servicio,
+  .tarjeta-contacto {
+    padding: 20px;
+  }
+
+  .tarjeta-servicio__top {
+    margin-bottom: 18px;
+  }
+
+  .tarjeta-servicio__titulo,
+  .tarjeta-contacto__titulo {
+    font-size: 22px;
+  }
+
+  .tarjeta-servicio__texto,
+  .tarjeta-contacto__texto {
+    font-size: 15px;
+  }
+
+  .tarjeta-paso {
+    padding: 20px 22px 24px;
+  }
+
+  .tarjeta-paso__titulo {
+    font-size: 24px;
+  }
+
+  .tarjeta-paso__texto {
+    font-size: 15px;
+  }
+
+  .tarjeta-detalle {
+    padding: 24px 22px 26px;
+  }
+
+  .tarjeta-detalle__titulo {
+    font-size: 26px;
+  }
+
+  .tarjeta-detalle__texto {
+    font-size: 15px;
+  }
+
+  .tarjeta-contacto__icono {
+    margin-bottom: 16px;
+  }
+
+  .tarjeta-contacto__linea {
+    margin: 18px 0 14px;
+  }
+
+  /* CTA */
+  .cta {
+    padding-block: 48px;
+  }
+
+  .cta__banda {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 18px;
+    min-height: 0;
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+
+  .cta__titulo {
+    font-size: 34px;
+    line-height: 1.15;
+  }
+
+  .cta .boton {
+    height: 45px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+
+  /* Hero de páginas interiores */
+  .hero-pagina {
+    padding-block: 48px;
+  }
+
+  .hero-pagina__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .hero-pagina__titulo {
+    margin-top: 14px;
+    margin-bottom: 12px;
+    font-size: 44px;
+    line-height: 1.12;
+  }
+
+  .hero-pagina__texto {
+    font-size: 16px;
+    line-height: 1.56;
+  }
+
+  .hero-pagina__arte {
+    justify-self: stretch;
+    width: 100%;
+    height: 154px;
+    margin-top: 14px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    --anillos-aro: 30px;
+  }
+
+  .hero-pagina__arte-etiqueta {
+    font-size: 9px;
+  }
+
+  .hero-pagina__palabra {
+    left: 20px;
+    bottom: 14px;
+    font-size: 52px;
+  }
+
+  /* Nosotros */
+  .manifiesto {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .manifiesto__titulo {
+    font-size: 34px;
+    line-height: 1.15;
+  }
+
+  .manifiesto__texto {
+    padding-top: 0;
+    gap: 18px;
+    font-size: 16px;
+    line-height: 1.56;
+  }
+
+  /* Cierre de contacto */
+  .cierre {
+    padding-top: 48px;
+  }
+
+  .cierre__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-bottom: 44px;
+  }
+
+  .cierre__titulo {
+    font-size: 34px;
+    line-height: 1.15;
+  }
+
+  .cierre__pasos {
+    gap: 10px;
+    padding-top: 0;
+  }
+
+  .cierre__paso {
+    font-size: 15px;
+  }
+
+  /* Pie */
+  .pie {
+    padding-block: 46px 44px;
+  }
+
+  .pie__superior {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pie__logo img {
+    width: 122px;
+  }
+
+  .pie__nombre {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  .pie__nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  .pie__nav a {
+    font-size: 12px;
+  }
+
+  .pie__linea {
+    margin: 22px 0 20px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   17. Movimiento reducido
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-arte__pastilla {
+    animation: none;
+  }
+
+  .hero-arte__titulo span {
+    animation: none;
+    opacity: 0;
+  }
+
+  .hero-arte__titulo span:first-child {
+    opacity: 1;
+  }
 }

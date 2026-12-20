@@ -3,10 +3,6 @@
 Sitio web multipágina para la agencia creativa Oasis Promotions. Está hecho
 con HTML semántico y CSS, sin frameworks ni dependencias de JavaScript.
 
-> **Estado:** en preparación. Los assets de marca y los tokens de diseño ya
-> están listos, pero las páginas HTML descritas abajo todavía no se han
-> maquetado.
-
 ## Páginas
 
 - `index.html`: inicio, presentación de la agencia, servicios destacados y
@@ -14,32 +10,41 @@ con HTML semántico y CSS, sin frameworks ni dependencias de JavaScript.
 - `servicios.html`: catálogo de servicios y detalle de gestión de redes y
   producción audiovisual.
 - `nosotros.html`: presentación de la agencia y su enfoque de trabajo.
-- `contacto.html`: correo, teléfono y perfil oficial de Instagram.
+- `contacto.html`: correo, teléfono y perfil oficial de Instagram. Los datos
+  de contacto figuran como «Dato por confirmar» a la espera de los datos
+  reales.
 
 ## Diseño
 
-- Colores de marca definidos como variables CSS en `:root`.
-- Tipografías Playfair Display e Inter, cargadas desde Google Fonts.
-- Diseño adaptable a móvil y escritorio.
-- Paleta visual de marca (azul `#03BEFD`, amarillo `#FFD248` y blanco),
-  definida como variables CSS en `style.css`. Los originales del logotipo
-  están en `visual/` y las versiones optimizadas en `img/`: blanca para
-  fondos azules u oscuros, y azul y oscura para fondos claros.
-- Jerarquía de color: blanco para dar aire al contenido, azul para identidad y
-  llamadas principales, amarillo para acentos; negro se reserva para texto
-  legible y detalles puntuales.
-- Iconos SVG de servicios y navegación guardados localmente en `img/`, con
-  `stroke="currentColor"` para heredar el color del texto. El favicon está en
-  `img/favicon.png`.
-- `scripts/prepare_assets.py` regenera los logos optimizados y el favicon a
-  partir de `visual/Logo sin fondos.png`.
-- El arte del hero incluye una tarjeta de contenido flotante con el icono SVG
-  local `icon-content.svg`; la animación se detiene si se prefiere movimiento
-  reducido y la tarjeta se oculta en pantallas pequeñas.
-- En la tarjeta gráfica del inicio, las letras alternan automáticamente entre
-  “Ideas que conectan”, “Oasis Promotions” y “HOLA”. Si el dispositivo tiene
-  activada la preferencia de movimiento reducido, se muestra “Ideas que
-  conectan” sin animación.
+- Paleta de marca definida como variables CSS en `:root`: azul `#03BEFD`,
+  amarillo `#FBE693`, blanco `#FFFFFF`, azul oscuro `#091E2D`, gris de
+  sección `#F7FAFA`, azul claro `#EFFAFF`, tarjeta oscura `#123343`, texto
+  principal `#091E2D`, texto secundario `#425864`, borde `#D6E3E8`, hielo
+  `#BDDFEB` y cielo `#9CE8FF`.
+- Tipografías Playfair Display (titulares, con cursivas de acento) e Inter
+  (texto), cargadas desde Google Fonts.
+- Diseño adaptable a móvil, tablet y escritorio, con menú superior que se
+  reorganiza en dos filas en pantallas pequeñas.
+- Logotipos en `img/`, derivados de los originales en `visual/`:
+  - Versión completa con símbolo, logotipo y tagline: `logo-oasis-blanco.png`,
+    `logo-oasis-azul.png` y `logo-oasis-oscuro.png` (1664×676). Se usa en la
+    tarjeta del hero y en el pie.
+  - Versión compacta sin tagline: `logo-oasis-*-compacto.png` (1664×570). Se
+    usa en la cabecera.
+- Iconos SVG locales en `img/` en azul oscuro (`#091E2D`), incrustados como
+  `<img>` para que funcionen también al abrir los archivos con `file://`.
+  Modificadores `icono--diagonal` e `icono--derecha` para las flechas.
+- `scripts/prepare_assets.py` regenera los logotipos (completos y compactos),
+  sus variantes de color y el favicon a partir de `visual/Logo sin fondos.png`.
+- El arte del hero incluye una tarjeta flotante «Contenido» con el icono SVG
+  local `icon-content.svg`; se oculta en pantallas pequeñas y su animación se
+  detiene con `prefers-reduced-motion`.
+- En la tarjeta gráfica del inicio, el texto alterna automáticamente entre
+  «Ideas que conectan», «Oasis Promotions» y «HOLA». Con movimiento reducido se
+  muestra «Ideas que conectan» sin animación.
+- Accesibilidad: HTML semántico, enlace «Saltar al contenido», foco visible,
+  estados `aria-current` en la navegación y textos alternativos en las
+  imágenes relevantes.
 
 ## Servidores MCP
 
@@ -66,7 +71,11 @@ Oasis/
 ├── .gitignore
 ├── .mcp.json           # MCP para Copilot (Figma y Context7)
 ├── opencode.json       # MCP para OpenCode (Context7)
-├── style.css           # tokens de diseño (pendiente de maquetar)
+├── index.html
+├── servicios.html
+├── nosotros.html
+├── contacto.html
+├── style.css
 ├── scripts/
 │   └── prepare_assets.py
 ├── img/
@@ -74,15 +83,21 @@ Oasis/
 │   ├── logo-oasis-blanco.png
 │   ├── logo-oasis-azul.png
 │   ├── logo-oasis-oscuro.png
+│   ├── logo-oasis-blanco-compacto.png
+│   ├── logo-oasis-azul-compacto.png
+│   ├── logo-oasis-oscuro-compacto.png
 │   ├── icon-arrow-right.svg
+│   ├── icon-arrow-up-right.svg
 │   ├── icon-content.svg
 │   ├── icon-social-management.svg
 │   ├── icon-audiovisual.svg
 │   ├── icon-identity.svg
-│   └── icon-marketing.svg
-├── visual/
-│   ├── Logo sin fondos.png
-│   ├── Logo sin fondos2.png
-│   └── visual-marca.jpeg
-└── (pendiente: index.html, servicios.html, nosotros.html, contacto.html)
+│   ├── icon-marketing.svg
+│   ├── icon-mail.svg
+│   ├── icon-phone.svg
+│   └── icon-instagram.svg
+└── visual/
+    ├── Logo sin fondos.png
+    ├── Logo sin fondos2.png
+    └── visual-marca.jpeg
 ```

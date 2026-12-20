@@ -17,3 +17,8 @@ Thumbs.db
 dist/
 build/
 .cache/
+
+opencode.json
+
+# Referencias de diseño locales (no se versionan)
+Figma/
