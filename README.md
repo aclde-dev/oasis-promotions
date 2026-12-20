@@ -7,8 +7,9 @@ con HTML semántico y CSS, sin frameworks ni dependencias de JavaScript.
 
 - `index.html`: inicio, presentación de la agencia, servicios destacados y
   llamadas a la acción.
-- `servicios.html`: catálogo de servicios y detalle de gestión de redes y
-  producción audiovisual.
+- `servicios.html`: catálogo de servicios, detalle de gestión de redes y
+  producción audiovisual, y sección completa de Gestión de Redes Sociales
+  (Facebook, Instagram y WhatsApp) con el ancla `#gestion-redes`.
 - `nosotros.html`: presentación de la agencia y su enfoque de trabajo.
 - `contacto.html`: correo, teléfono y perfil oficial de Instagram. Los datos
   de contacto figuran como «Dato por confirmar» a la espera de los datos

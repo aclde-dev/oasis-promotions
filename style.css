@@ -850,6 +850,114 @@ ol {
   color: var(--pizarra);
 }
 
+.tarjeta-detalle {
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta__enlace {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--tinta);
+  text-decoration: none;
+  transition: color var(--transicion);
+}
+
+.tarjeta__enlace .icono {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--transicion);
+}
+
+.tarjeta__enlace:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tarjeta__enlace:hover .icono {
+  transform: translateX(3px);
+}
+
+/* Gestión de redes sociales */
+.redes__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.redes__resumen {
+  padding: 30px 30px 32px;
+  border-radius: var(--radio-grande);
+  background-color: var(--fondo-cielo);
+}
+
+.redes__subtitulo {
+  margin-bottom: 14px;
+  font-family: var(--fuente-titulos);
+  font-size: 31px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--tinta);
+}
+
+.redes__texto {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--pizarra);
+}
+
+.redes__visita {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(9, 30, 45, 0.12);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--tinta);
+}
+
+.redes__resumen .boton {
+  margin-top: 24px;
+}
+
+.redes__canales {
+  display: grid;
+  gap: 12px;
+}
+
+.redes__canal {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 22px 24px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+}
+
+.redes__canal-nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--tinta);
+}
+
+.redes__canal-texto {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--pizarra);
+}
+
 /* --------------------------------------------------------------------------
    9. Llamada a la acción (banda amarilla)
    -------------------------------------------------------------------------- */
@@ -1263,6 +1371,10 @@ ol {
   .hero-arte__pastilla {
     display: none;
   }
+
+  .redes__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1497,6 +1609,34 @@ ol {
 
   .tarjeta-contacto__linea {
     margin: 18px 0 14px;
+  }
+
+  .redes__resumen {
+    padding: 22px 20px 24px;
+  }
+
+  .redes__subtitulo {
+    font-size: 26px;
+  }
+
+  .redes__canal {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 18px 19px;
+  }
+
+  .redes__canal-nombre {
+    font-size: 21px;
+  }
+
+  .redes__texto,
+  .redes__canal-texto {
+    font-size: 15px;
+  }
+
+  .redes__resumen .boton {
+    width: 100%;
+    justify-content: center;
   }
 
   /* CTA */
