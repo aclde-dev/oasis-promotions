@@ -35,6 +35,9 @@ con HTML semántico y CSS, sin frameworks ni dependencias de JavaScript.
 - Iconos SVG locales en `img/` en azul oscuro (`#091E2D`), incrustados como
   `<img>` para que funcionen también al abrir los archivos con `file://`.
   Modificadores `icono--diagonal` e `icono--derecha` para las flechas.
+- La sección de Gestión de Redes Sociales incluye la imagen
+  `img/seccion_redes_00.png` junto a las fichas de Facebook, Instagram y
+  WhatsApp, cada una con su icono de marca.
 - `scripts/prepare_assets.py` regenera los logotipos (completos y compactos),
   sus variantes de color y el favicon a partir de `visual/Logo sin fondos.png`.
 - El arte del hero incluye una tarjeta flotante «Contenido» con el icono SVG
@@ -96,7 +99,10 @@ Oasis/
 │   ├── icon-marketing.svg
 │   ├── icon-mail.svg
 │   ├── icon-phone.svg
-│   └── icon-instagram.svg
+│   ├── icon-instagram.svg
+│   ├── icon-facebook.svg
+│   ├── icon-whatsapp.svg
+│   └── seccion_redes_00.png
 └── visual/
     ├── Logo sin fondos.png
     ├── Logo sin fondos2.png

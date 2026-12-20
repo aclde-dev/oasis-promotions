@@ -888,12 +888,15 @@ ol {
 /* Gestión de redes sociales */
 .redes__grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas:
+    "imagen resumen"
+    "imagen canales";
   gap: 24px;
-  align-items: start;
 }
 
 .redes__resumen {
+  grid-area: resumen;
   padding: 30px 30px 32px;
   border-radius: var(--radio-grande);
   background-color: var(--fondo-cielo);
@@ -929,14 +932,16 @@ ol {
 }
 
 .redes__canales {
+  grid-area: canales;
   display: grid;
+  align-content: start;
   gap: 12px;
 }
 
 .redes__canal {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 14px;
   align-items: start;
   padding: 22px 24px;
   border: 1px solid var(--borde);
@@ -945,17 +950,47 @@ ol {
 }
 
 .redes__canal-nombre {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   font-family: var(--fuente-titulos);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 600;
   line-height: 1.2;
   color: var(--tinta);
+}
+
+.redes__canal-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: var(--fondo-cielo);
+}
+
+.redes__canal-icono .icono {
+  width: 18px;
+  height: 18px;
 }
 
 .redes__canal-texto {
   font-size: 15px;
   line-height: 1.6;
   color: var(--pizarra);
+}
+
+.redes__imagen {
+  grid-area: imagen;
+  align-self: center;
+  margin: 0;
+}
+
+.redes__imagen img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radio-grande);
 }
 
 /* --------------------------------------------------------------------------
@@ -1374,6 +1409,16 @@ ol {
 
   .redes__grid {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "resumen"
+      "canales"
+      "imagen";
+  }
+
+  .redes__imagen {
+    width: 100%;
+    max-width: 440px;
+    justify-self: center;
   }
 }
 
@@ -1637,6 +1682,10 @@ ol {
   .redes__resumen .boton {
     width: 100%;
     justify-content: center;
+  }
+
+  .redes__imagen {
+    max-width: 100%;
   }
 
   /* CTA */
