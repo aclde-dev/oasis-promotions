@@ -177,21 +177,21 @@
           <div class="audiovisual__reels">
             <figure class="reel">
               <div class="reel__marco">
-                <video class="reel__video" controls muted playsinline preload="auto" width="720" height="1280" poster="img/producc_audiovisual_01_poster.jpg" aria-label="Reel de producción audiovisual 01">
-                  <source src="img/producc_audiovisual_01.mp4" type="video/mp4">
-                  Tu navegador no admite la reproducción de vídeo.
-                </video>
-              </div>
-              <figcaption class="reel__pie">Reel 01</figcaption>
-            </figure>
-            <figure class="reel">
-              <div class="reel__marco">
                 <video class="reel__video" controls muted playsinline preload="auto" width="720" height="1152" poster="img/producc_audiovisual_02_poster.jpg" aria-label="Reel de producción audiovisual 02">
                   <source src="img/producc_audiovisual_02.mp4" type="video/mp4">
                   Tu navegador no admite la reproducción de vídeo.
                 </video>
               </div>
               <figcaption class="reel__pie">Reel 02</figcaption>
+            </figure>
+            <figure class="reel">
+              <div class="reel__marco">
+                <video class="reel__video" controls muted playsinline preload="auto" width="720" height="1280" poster="img/producc_audiovisual_01_poster.jpg" data-limite="37" aria-label="Reel de producción audiovisual 01">
+                  <source src="img/producc_audiovisual_01.mp4" type="video/mp4">
+                  Tu navegador no admite la reproducción de vídeo.
+                </video>
+              </div>
+              <figcaption class="reel__pie">Reel 01</figcaption>
             </figure>
           </div>
         </div>
@@ -248,13 +248,16 @@
         video.onended = () => reproducir(siguiente);
       };
 
-      const primerReel = videos[0];
-      primerReel.addEventListener("timeupdate", () => {
-        if (!primerReel.paused && primerReel.currentTime >= 37) {
-          primerReel.currentTime = 37;
-          primerReel.pause();
-          reproducir(1);
-        }
+      videos.forEach((video) => {
+        const limite = Number(video.dataset.limite || 0);
+        if (!limite) return;
+        video.addEventListener("timeupdate", () => {
+          if (!video.paused && video.currentTime >= limite) {
+            video.currentTime = limite;
+            video.pause();
+            reproducir((videos.indexOf(video) + 1) % videos.length);
+          }
+        });
       });
 
       reproducir(0);
