@@ -41,9 +41,9 @@ con HTML semántico y CSS, sin frameworks ni dependencias de JavaScript.
 - La sección de Producción audiovisual (`#produccion-audiovisual`) muestra dos
   reels en formato vertical con controles nativos y pósteres ligeros
   (`producc_audiovisual_01.mp4` y `producc_audiovisual_02.mp4`). Se reproducen
-  automáticamente en silencio, primero el 02 y después el 01 en bucle, salvo
-  con `prefers-reduced-motion`. La imagen de redes y los reels llevan sombra
-  para dar profundidad.
+  automáticamente en silencio, primero el 01 y después el 02 (hasta el segundo
+  22) en bucle, salvo con `prefers-reduced-motion`. La imagen de redes y los
+  reels llevan sombra para dar profundidad.
 - `scripts/prepare_assets.py` regenera los logotipos (completos y compactos),
   sus variantes de color y el favicon a partir de `visual/Logo sin fondos.png`.
 - El arte del hero incluye una tarjeta flotante «Contenido» con el icono SVG
