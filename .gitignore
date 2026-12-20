@@ -22,3 +22,6 @@ opencode.json
 
 # Referencias de diseño locales (no se versionan)
 Figma/
+
+# Configuración local de MCP
+.mcp.json

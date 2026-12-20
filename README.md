@@ -67,8 +67,7 @@ tipografías de Google Fonts.
 Oasis/
 ├── README.md
 ├── .gitignore
-├── .mcp.json           # MCP para Copilot (Figma y Context7)
-├── opencode.json       # MCP para OpenCode (Context7)
+├── opencode.json       # MCP para OpenCode (Context7, configuración local)
 ├── index.html
 ├── servicios.html
 ├── nosotros.html
