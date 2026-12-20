@@ -248,6 +248,15 @@
         video.onended = () => reproducir(siguiente);
       };
 
+      const primerReel = videos[0];
+      primerReel.addEventListener("timeupdate", () => {
+        if (!primerReel.paused && primerReel.currentTime >= 37) {
+          primerReel.currentTime = 37;
+          primerReel.pause();
+          reproducir(1);
+        }
+      });
+
       reproducir(0);
     })();
   </script>
