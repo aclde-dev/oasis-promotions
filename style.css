@@ -993,6 +993,69 @@ ol {
   border-radius: var(--radio-grande);
 }
 
+/* Producción audiovisual */
+.audiovisual__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.audiovisual__resumen {
+  padding: 34px 32px 36px;
+  border-radius: var(--radio-grande);
+  background-color: var(--fondo-cielo);
+}
+
+.audiovisual__texto {
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--pizarra);
+}
+
+.audiovisual__resumen .boton {
+  margin-top: 24px;
+}
+
+.audiovisual__reels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  justify-self: end;
+  width: 100%;
+  max-width: 620px;
+}
+
+.reel {
+  margin: 0;
+}
+
+.reel__marco {
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: var(--radio-grande);
+  background-color: var(--tinta);
+  box-shadow: 0 18px 36px rgba(9, 30, 45, 0.1);
+}
+
+.reel__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: var(--tinta);
+}
+
+.reel__pie {
+  margin-top: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pizarra);
+}
+
 /* --------------------------------------------------------------------------
    9. Llamada a la acción (banda amarilla)
    -------------------------------------------------------------------------- */
@@ -1420,6 +1483,15 @@ ol {
     max-width: 440px;
     justify-self: center;
   }
+
+  .audiovisual__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .audiovisual__reels {
+    justify-self: center;
+    max-width: 520px;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1686,6 +1758,28 @@ ol {
 
   .redes__imagen {
     max-width: 100%;
+  }
+
+  .audiovisual__resumen {
+    padding: 22px 20px 24px;
+  }
+
+  .audiovisual__texto {
+    font-size: 16px;
+  }
+
+  .audiovisual__resumen .boton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .audiovisual__reels {
+    gap: 12px;
+    max-width: 100%;
+  }
+
+  .reel__marco {
+    border-radius: 16px;
   }
 
   /* CTA */

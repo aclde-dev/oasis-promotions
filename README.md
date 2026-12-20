@@ -38,6 +38,9 @@ con HTML semántico y CSS, sin frameworks ni dependencias de JavaScript.
 - La sección de Gestión de Redes Sociales incluye la imagen
   `img/seccion_redes_00.png` junto a las fichas de Facebook, Instagram y
   WhatsApp, cada una con su icono de marca.
+- La sección de Producción audiovisual (`#produccion-audiovisual`) muestra dos
+  reels en formato vertical con controles nativos y pósteres ligeros
+  (`producc_audiovisual_01.mp4` y `producc_audiovisual_02.mp4`).
 - `scripts/prepare_assets.py` regenera los logotipos (completos y compactos),
   sus variantes de color y el favicon a partir de `visual/Logo sin fondos.png`.
 - El arte del hero incluye una tarjeta flotante «Contenido» con el icono SVG
@@ -102,7 +105,11 @@ Oasis/
 │   ├── icon-instagram.svg
 │   ├── icon-facebook.svg
 │   ├── icon-whatsapp.svg
-│   └── seccion_redes_00.png
+│   ├── seccion_redes_00.png
+│   ├── producc_audiovisual_01.mp4
+│   ├── producc_audiovisual_01_poster.jpg
+│   ├── producc_audiovisual_02.mp4
+│   └── producc_audiovisual_02_poster.jpg
 └── visual/
     ├── Logo sin fondos.png
     ├── Logo sin fondos2.png
