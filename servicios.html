@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="pagina-servicios">
@@ -24,14 +24,34 @@
         <a class="nav__enlace" href="index.html">Inicio</a>
         <a class="nav__enlace nav__enlace--activo" href="servicios.html" aria-current="page">Servicios</a>
         <a class="nav__enlace" href="nosotros.html">Nosotros</a>
-        <a class="nav__enlace" href="contacto.html">Contacto</a>
+        <a class="nav__enlace" href="planes.html">Planes</a>
       </nav>
       <span class="cabecera__etiqueta">Agencia creativa</span>
       <div class="cabecera__accion">
-        <a class="boton boton--azul boton--pequeno" href="contacto.html">Hablemos <img class="icono icono--diagonal" src="img/icon-arrow-up-right.svg" alt="" width="24" height="24"></a>
+        <a class="boton boton--azul boton--pequeno" href="planes.html">Ver planes <img class="icono icono--diagonal" src="img/icon-arrow-up-right.svg" alt="" width="24" height="24"></a>
       </div>
     </div>
   </header>
+
+  <!-- Menú lateral de secciones (solo en pantallas anchas) -->
+  <nav class="menu-lateral" aria-label="Secciones de servicios">
+    <a class="menu-lateral__enlace" href="#gestion-redes">
+      <span class="menu-lateral__icono" aria-hidden="true"><img class="icono" src="img/icon-social-management.svg" alt="" width="24" height="24"></span>
+      <span class="menu-lateral__texto">Redes sociales</span>
+    </a>
+    <a class="menu-lateral__enlace" href="#produccion-audiovisual">
+      <span class="menu-lateral__icono" aria-hidden="true"><img class="icono" src="img/icon-audiovisual.svg" alt="" width="24" height="24"></span>
+      <span class="menu-lateral__texto">Producción audiovisual</span>
+    </a>
+    <a class="menu-lateral__enlace" href="#diseno-identidad">
+      <span class="menu-lateral__icono" aria-hidden="true"><img class="icono" src="img/icon-identity.svg" alt="" width="24" height="24"></span>
+      <span class="menu-lateral__texto">Identidad de marca</span>
+    </a>
+    <a class="menu-lateral__enlace" href="#estrategia-marketing">
+      <span class="menu-lateral__icono" aria-hidden="true"><img class="icono" src="img/icon-marketing.svg" alt="" width="24" height="24"></span>
+      <span class="menu-lateral__texto">Marketing digital</span>
+    </a>
+  </nav>
 
   <main id="contenido">
     <!-- Portada -->
@@ -40,11 +60,34 @@
         <div class="hero-pagina__contenido">
           <p class="etiqueta">01 / Qué hacemos</p>
           <h1 class="hero-pagina__titulo" id="hero-titulo">Haz que tu marca<br>se haga notar.</h1>
-          <p class="hero-pagina__texto">De la estrategia a la producción, damos forma a una presencia de marca que se vea, se entienda y se recuerde.</p>
+          <div class="hero-pagina__accion">
+            <p class="hero-pagina__texto">De la estrategia a la producción, damos forma a una presencia de marca que se vea, se entienda y se recuerde.</p>
+            <p class="hero-pagina__texto">¿Ya sabes qué quieres crear? Explora nuestros planes y encuentra el formato ideal para tu marca.</p>
+            <a class="boton boton--azul hero-pagina__boton" href="planes.html">Ver planes <img class="icono icono--derecha" src="img/icon-arrow-right.svg" alt="" width="24" height="24"></a>
+          </div>
         </div>
-        <div class="hero-pagina__arte hero-pagina__arte--azul anillos">
-          <span class="hero-pagina__arte-etiqueta">Oasis / 01</span>
-          <span class="hero-pagina__palabra" aria-hidden="true">Crear.</span>
+        <div class="hero-pagina__arte hero-pagina__arte--galeria" aria-roledescription="carrusel" aria-label="Galería del proceso de diseño">
+          <div class="hero-galeria" aria-live="polite">
+            <figure class="hero-galeria__lamina hero-galeria__lamina--activa">
+              <img src="img/hero_servicios_01.png" alt="Boceto inicial del diseño de la identidad visual" width="635" height="769" loading="eager" decoding="async">
+            </figure>
+            <figure class="hero-galeria__lamina">
+              <img src="img/hero_servicios_02.png" alt="Desarrollo gráfico del diseño de la identidad visual" width="635" height="769" loading="eager" decoding="async">
+            </figure>
+            <figure class="hero-galeria__lamina">
+              <img src="img/hero_servicios_03.png" alt="Versión final del diseño de identidad visual" width="635" height="769" loading="eager" decoding="async">
+            </figure>
+            <span class="hero-pagina__arte-etiqueta" aria-hidden="true">Oasis / 01</span>
+          </div>
+          <div class="hero-galeria__controles">
+            <button class="hero-galeria__flecha hero-galeria__flecha--anterior" type="button" aria-label="Mostrar imagen anterior">←</button>
+            <div class="hero-galeria__puntos" aria-label="Elegir imagen">
+              <button class="hero-galeria__punto hero-galeria__punto--activo" type="button" aria-label="Mostrar imagen 1" aria-current="true"></button>
+              <button class="hero-galeria__punto" type="button" aria-label="Mostrar imagen 2"></button>
+              <button class="hero-galeria__punto" type="button" aria-label="Mostrar imagen 3"></button>
+            </div>
+            <button class="hero-galeria__flecha hero-galeria__flecha--siguiente" type="button" aria-label="Mostrar imagen siguiente">→</button>
+          </div>
         </div>
       </div>
     </section>
@@ -70,7 +113,7 @@
           </li>
           <li class="tarjeta-servicio">
             <div class="tarjeta-servicio__top">
-              <span class="tarjeta__icono tarjeta__icono--amarillo"><img class="icono" src="img/icon-audiovisual.svg" alt="" width="24" height="24"></span>
+              <span class="tarjeta__icono"><img class="icono" src="img/icon-audiovisual.svg" alt="" width="24" height="24"></span>
               <span class="tarjeta-servicio__num">02</span>
             </div>
             <h3 class="tarjeta-servicio__titulo">Producción audiovisual</h3>
@@ -93,6 +136,7 @@
             </div>
             <h3 class="tarjeta-servicio__titulo">Marketing digital</h3>
             <p class="tarjeta-servicio__texto">Acciones alineadas con tus objetivos y con los canales adecuados para tu audiencia.</p>
+            <a class="tarjeta__enlace" href="#estrategia-marketing">Ver estrategia de marketing <img class="icono icono--derecha" src="img/icon-arrow-right.svg" alt="" width="24" height="24"></a>
           </li>
         </ul>
       </div>
@@ -136,7 +180,7 @@
             <h3 class="redes__subtitulo">Gestión integral de redes sociales</h3>
             <p class="redes__texto">Planificamos, producimos y publicamos contenido para tus redes sociales. Analizamos tu audiencia, definimos una estrategia según tus objetivos y editamos contenido adaptado a los formatos y tendencias de cada plataforma.</p>
             <p class="redes__visita">Visitamos tu negocio dos veces al mes para planificar el contenido.</p>
-            <a class="boton boton--azul" href="contacto.html">Quiero gestionar mis redes <img class="icono icono--diagonal" src="img/icon-arrow-up-right.svg" alt="" width="24" height="24"></a>
+            <a class="boton boton--azul" href="planes.html">Quiero gestionar mis redes <img class="icono icono--diagonal" src="img/icon-arrow-up-right.svg" alt="" width="24" height="24"></a>
           </div>
 
           <ul class="redes__canales">
@@ -155,7 +199,7 @@
           </ul>
 
           <figure class="redes__imagen">
-            <img src="img/seccion_redes_00.png" alt="Nuestros clientes hablan por nosotros: testimonios sobre nuestro servicio de redes sociales" width="709" height="881" loading="lazy">
+            <img src="img/seccion_redes_00.png" alt="Nuestros clientes hablan por nosotros: testimonios sobre nuestro servicio de redes sociales" width="709" height="881" loading="lazy" decoding="async">
           </figure>
         </div>
       </div>
@@ -172,13 +216,13 @@
         <div class="audiovisual__grid">
           <div class="audiovisual__resumen">
             <p class="audiovisual__texto">Planificamos, grabamos y editamos reels y videos promocionales según tus objetivos y tu audiencia. Adaptamos cada pieza a los formatos de las plataformas donde se publicará.</p>
-            <a class="boton boton--azul" href="contacto.html">Quiero producir mi video <img class="icono icono--diagonal" src="img/icon-arrow-up-right.svg" alt="" width="24" height="24"></a>
+            <a class="boton boton--azul" href="planes.html">Quiero producir mi video <img class="icono icono--diagonal" src="img/icon-arrow-up-right.svg" alt="" width="24" height="24"></a>
           </div>
 
           <div class="audiovisual__reels">
             <figure class="reel">
               <div class="reel__marco">
-                <video class="reel__video" controls muted playsinline preload="auto" width="720" height="1152" poster="img/producc_audiovisual_02_poster.jpg" aria-label="Reel de producción audiovisual 01">
+                <video class="reel__video" controls muted playsinline preload="metadata" width="720" height="1152" poster="img/producc_audiovisual_02_poster.jpg" aria-label="Reel de producción audiovisual 01">
                   <source src="img/producc_audiovisual_02.mp4" type="video/mp4">
                   Tu navegador no admite la reproducción de vídeo.
                 </video>
@@ -187,7 +231,7 @@
             </figure>
             <figure class="reel">
               <div class="reel__marco">
-                <video class="reel__video" controls muted playsinline preload="auto" width="720" height="1280" poster="img/producc_audiovisual_01_poster.jpg" data-limite="22" aria-label="Reel de producción audiovisual 02">
+                <video class="reel__video" controls muted playsinline preload="metadata" width="720" height="1280" poster="img/producc_audiovisual_01_poster.jpg" data-limite="22" aria-label="Reel de producción audiovisual 02">
                   <source src="img/producc_audiovisual_01.mp4" type="video/mp4">
                   Tu navegador no admite la reproducción de vídeo.
                 </video>
@@ -213,67 +257,106 @@
           </div>
 
           <ul class="identidad__lista">
-            <li class="identidad__item-lista"><span class="identidad__marca" aria-hidden="true"></span>Diseño de logotipo</li>
-            <li class="identidad__item-lista"><span class="identidad__marca" aria-hidden="true"></span>Paleta de colores</li>
-            <li class="identidad__item-lista"><span class="identidad__marca" aria-hidden="true"></span>Tipografías</li>
-            <li class="identidad__item-lista"><span class="identidad__marca" aria-hidden="true"></span>Elementos gráficos</li>
-            <li class="identidad__item-lista identidad__item-lista--ancha"><span class="identidad__marca" aria-hidden="true"></span>Aplicaciones en soportes como tarjetas y papelería</li>
+            <li class="identidad__item-lista"><span class="identidad__numero" aria-hidden="true">01</span><span>Diseño de logotipo</span></li>
+            <li class="identidad__item-lista"><span class="identidad__numero" aria-hidden="true">02</span><span>Paleta de colores</span></li>
+            <li class="identidad__item-lista"><span class="identidad__numero" aria-hidden="true">03</span><span>Tipografías</span></li>
+            <li class="identidad__item-lista"><span class="identidad__numero" aria-hidden="true">04</span><span>Elementos gráficos</span></li>
           </ul>
         </div>
       </div>
 
       <div class="contenedor">
-        <div class="identidad__carrusel" role="region" aria-label="Galería de diseño de identidad visual">
-          <div class="identidad__pista">
+        <button class="identidad__pausa" type="button" aria-pressed="false" aria-controls="identidad-pista">Pausar</button>
+        <div class="identidad__carrusel" role="region" aria-label="Galería de diseño de identidad visual" tabindex="0">
+          <div class="identidad__pista" id="identidad-pista">
           <figure class="identidad__slide">
-            <img src="img/identidad_01.png" alt="La diferencia entre logo e identidad" width="709" height="881">
-          </figure>
-          <figure class="identidad__slide">
-            <img src="img/identidad_02.png" alt="El logo es la imagen principal que representa tu negocio" width="709" height="881">
+            <img src="img/identidad_01.png" alt="La diferencia entre logo e identidad" width="709" height="881" loading="lazy" decoding="async">
           </figure>
           <figure class="identidad__slide">
-            <img src="img/identidad_03.png" alt="La identidad es todo lo que rodea tu marca" width="709" height="881">
+            <img src="img/identidad_02.png" alt="El logo es la imagen principal que representa tu negocio" width="709" height="881" loading="lazy" decoding="async">
           </figure>
           <figure class="identidad__slide">
-            <img src="img/identidad_04.png" alt="Logo e identidad: lo que hace que te recuerden y te prefieran" width="709" height="881">
+            <img src="img/identidad_03.png" alt="La identidad es todo lo que rodea tu marca" width="709" height="881" loading="lazy" decoding="async">
           </figure>
           <figure class="identidad__slide">
-            <img src="img/identidad_05.png" alt="Por qué un mal logo arruina todo lo demás" width="709" height="881">
+            <img src="img/identidad_04.png" alt="Logo e identidad: lo que hace que te recuerden y te prefieran" width="709" height="881" loading="lazy" decoding="async">
           </figure>
           <figure class="identidad__slide">
-            <img src="img/identidad_06.png" alt="Tu producto es excelente, tu servicio es rápido y tus precios son justos" width="709" height="881">
+            <img src="img/identidad_05.png" alt="Por qué un mal logo arruina todo lo demás" width="709" height="881" loading="lazy" decoding="async">
           </figure>
           <figure class="identidad__slide">
-            <img src="img/identidad_07.png" alt="Pero tu comunicación visual se ve vieja o descuidada" width="709" height="881">
+            <img src="img/identidad_06.png" alt="Tu producto es excelente, tu servicio es rápido y tus precios son justos" width="709" height="881" loading="lazy" decoding="async">
           </figure>
           <figure class="identidad__slide">
-            <img src="img/identidad_08.png" alt="El cerebro tarda 0,05 segundos en formarse una opinión sobre tu marca al ver tu perfil" width="709" height="881">
+            <img src="img/identidad_07.png" alt="Pero tu comunicación visual se ve vieja o descuidada" width="709" height="881" loading="lazy" decoding="async">
+          </figure>
+          <figure class="identidad__slide">
+            <img src="img/identidad_08.png" alt="El cerebro tarda 0,05 segundos en formarse una opinión sobre tu marca al ver tu perfil" width="709" height="881" loading="lazy" decoding="async">
           </figure>
           <figure class="identidad__slide" aria-hidden="true">
-            <img src="img/identidad_01.png" alt="" width="709" height="881">
+            <img src="img/identidad_01.png" alt="" width="709" height="881" loading="lazy" decoding="async">
           </figure>
           <figure class="identidad__slide" aria-hidden="true">
-            <img src="img/identidad_02.png" alt="" width="709" height="881">
+            <img src="img/identidad_02.png" alt="" width="709" height="881" loading="lazy" decoding="async">
           </figure>
           <figure class="identidad__slide" aria-hidden="true">
-            <img src="img/identidad_03.png" alt="" width="709" height="881">
+            <img src="img/identidad_03.png" alt="" width="709" height="881" loading="lazy" decoding="async">
           </figure>
           <figure class="identidad__slide" aria-hidden="true">
-            <img src="img/identidad_04.png" alt="" width="709" height="881">
+            <img src="img/identidad_04.png" alt="" width="709" height="881" loading="lazy" decoding="async">
           </figure>
           <figure class="identidad__slide" aria-hidden="true">
-            <img src="img/identidad_05.png" alt="" width="709" height="881">
+            <img src="img/identidad_05.png" alt="" width="709" height="881" loading="lazy" decoding="async">
           </figure>
           <figure class="identidad__slide" aria-hidden="true">
-            <img src="img/identidad_06.png" alt="" width="709" height="881">
+            <img src="img/identidad_06.png" alt="" width="709" height="881" loading="lazy" decoding="async">
           </figure>
           <figure class="identidad__slide" aria-hidden="true">
-            <img src="img/identidad_07.png" alt="" width="709" height="881">
+            <img src="img/identidad_07.png" alt="" width="709" height="881" loading="lazy" decoding="async">
           </figure>
           <figure class="identidad__slide" aria-hidden="true">
-            <img src="img/identidad_08.png" alt="" width="709" height="881">
+            <img src="img/identidad_08.png" alt="" width="709" height="881" loading="lazy" decoding="async">
           </figure>
         </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estrategia de marketing -->
+    <section class="seccion seccion--suave seccion--estrategia" id="estrategia-marketing" aria-labelledby="estrategia-titulo">
+      <div class="contenedor">
+        <header class="seccion__cabecera">
+          <p class="etiqueta">04 / Estrategia de marketing</p>
+          <h2 class="seccion__titulo" id="estrategia-titulo">Estrategia de marketing</h2>
+        </header>
+
+        <div class="estrategia__grid">
+          <figure class="estrategia__visual">
+            <img class="estrategia__imagen" src="visual/img_estrategia_de_marketing.png" alt="Dos piezas de rompecabezas que unen tu idea con nuestra estrategia de marketing." width="679" height="605" loading="lazy" decoding="async">
+          </figure>
+
+          <div class="estrategia__contenido">
+            <p class="estrategia__intro">Creamos un plan a corto y largo plazo para alcanzar objetivos concretos de tu marca.</p>
+
+            <ol class="estrategia__lista">
+              <li class="estrategia__item">
+                <span class="estrategia__num">01</span>
+                <p class="estrategia__texto">Analizamos el mercado, tu público objetivo y las tendencias del sector.</p>
+              </li>
+              <li class="estrategia__item">
+                <span class="estrategia__num">02</span>
+                <p class="estrategia__texto">Definimos objetivos medibles.</p>
+              </li>
+              <li class="estrategia__item">
+                <span class="estrategia__num">03</span>
+                <p class="estrategia__texto">Identificamos los grupos de clientes a los que quieres llegar.</p>
+              </li>
+              <li class="estrategia__item">
+                <span class="estrategia__num">04</span>
+                <p class="estrategia__texto">Seleccionamos los canales adecuados para comunicarte con tu público y conocer su respuesta.</p>
+              </li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
@@ -286,7 +369,7 @@
             <p class="etiqueta cta__etiqueta">Hablemos de tu proyecto</p>
             <h2 class="cta__titulo" id="cta-titulo">¿Qué quieres crear?</h2>
           </div>
-          <a class="boton boton--blanco" href="contacto.html">Ir a contacto <img class="icono icono--diagonal" src="img/icon-arrow-up-right.svg" alt="" width="24" height="24"></a>
+          <a class="boton boton--blanco" href="planes.html">Cuéntanos tu idea <img class="icono icono--diagonal" src="img/icon-arrow-up-right.svg" alt="" width="24" height="24"></a>
         </div>
       </div>
     </section>
@@ -299,48 +382,231 @@
           <a class="pie__logo" href="index.html" aria-label="Oasis Promotions, inicio">
             <img src="img/logo-oasis-blanco.png" alt="Oasis Promotions" width="1664" height="676">
           </a>
-          <p class="pie__nombre">Oasis Promotions</p>
         </div>
         <nav class="pie__nav" aria-label="Navegación del pie">
           <a href="index.html">Inicio</a>
           <a href="servicios.html">Servicios</a>
           <a href="nosotros.html">Nosotros</a>
-          <a href="contacto.html">Contacto</a>
+          <a href="planes.html">Planes</a>
         </nav>
       </div>
+
       <hr class="pie__linea">
-      <p class="pie__copy">© Oasis Promotions · Agencia de marketing</p>
+
+      <div class="pie__rejilla">
+        <section class="pie__contacto" aria-labelledby="pie-contacto-titulo">
+          <h2 class="etiqueta pie__titulo" id="pie-contacto-titulo">Contacto</h2>
+          <ul class="pie__canales">
+            <li class="pie__canal">
+              <span class="pie__canal-icono"><img class="icono" src="img/icon-mail.svg" alt="" width="24" height="24"></span>
+              <div class="pie__canal-datos">
+                <h3 class="pie__canal-nombre">Correo</h3>
+                <p class="pie__canal-texto">Para contarnos sobre tu proyecto.</p>
+                <p class="pie__canal-dato">Dato por confirmar</p>
+              </div>
+            </li>
+            <li class="pie__canal">
+              <span class="pie__canal-icono"><img class="icono" src="img/icon-phone.svg" alt="" width="24" height="24"></span>
+              <div class="pie__canal-datos">
+                <h3 class="pie__canal-nombre">Teléfono</h3>
+                <p class="pie__canal-texto">Para conversar directamente.</p>
+                <p class="pie__canal-dato">Dato por confirmar</p>
+              </div>
+            </li>
+            <li class="pie__canal">
+              <span class="pie__canal-icono"><img class="icono" src="img/icon-instagram.svg" alt="" width="24" height="24"></span>
+              <div class="pie__canal-datos">
+                <h3 class="pie__canal-nombre">Instagram</h3>
+                <p class="pie__canal-texto">Para conocer lo que hacemos.</p>
+                <p class="pie__canal-dato">Dato por confirmar</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="pie__marcas" aria-labelledby="pie-marcas-titulo">
+          <h2 class="etiqueta pie__titulo" id="pie-marcas-titulo">Marcas con las que colaboramos</h2>
+          <ul class="pie__logos">
+            <li><img src="img/logo-cliente-corem.jpg" alt="Logotipo de COREM" width="150" height="150" loading="lazy" decoding="async"></li>
+            <li><img src="img/logo-cliente-fajardo.jpg" alt="Logotipo de Fajardo" width="150" height="150" loading="lazy" decoding="async"></li>
+            <li><img src="img/logo-cliente-el-rapido-la-molienda.jpg" alt="Logotipo de El Rápido La Molienda" width="150" height="150" loading="lazy" decoding="async"></li>
+            <li><img src="img/logo-cliente-gym-alvarez.jpg" alt="Logotipo de Gym Álvarez" width="150" height="150" loading="lazy" decoding="async"></li>
+            <li><img src="img/logo-cliente-el-rincon-de-sofi.jpg" alt="Logotipo de El Rincón de Sofi" width="150" height="150" loading="lazy" decoding="async"></li>
+            <li><img src="img/logo-cliente-mirador-la-epoca.jpg" alt="Logotipo de Bar El Mirador La Época" width="150" height="150" loading="lazy" decoding="async"></li>
+            <li><img src="img/logo-cliente-liz-cafe.jpg" alt="Logotipo de Liz Café" width="150" height="150" loading="lazy" decoding="async"></li>
+            <li><img src="img/logo-cliente-reina-beatriz.jpg" alt="Logotipo de Reina Beatriz" width="150" height="150" loading="lazy" decoding="async"></li>
+          </ul>
+        </section>
+      </div>
+
+      <hr class="pie__linea">
+      <p class="pie__copy">© Oasis Promotions. Agencia de marketing.</p>
     </div>
   </footer>
 
   <script>
     (() => {
+      const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
       const videos = Array.from(document.querySelectorAll(".reel__video"));
       if (!videos.length) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (sinMovimiento) return;
+
+      const contenedor = videos[0].closest(".audiovisual__reels");
+      let activo = 0;
+      let visible = true;
 
       const reproducir = (indice) => {
+        activo = indice;
         const video = videos[indice];
         const siguiente = (indice + 1) % videos.length;
+        videos.forEach((otro, i) => {
+          if (i !== indice && !otro.paused) otro.pause();
+        });
         video.muted = true;
         video.currentTime = 0;
-        video.play().catch(() => {});
+        if (visible) video.play().catch(() => {});
         video.onended = () => reproducir(siguiente);
       };
 
-      videos.forEach((video) => {
+      videos.forEach((video, indice) => {
+        video.addEventListener("play", () => {
+          activo = indice;
+          videos.forEach((otro, i) => {
+            if (i !== indice && !otro.paused) otro.pause();
+          });
+        });
+
         const limite = Number(video.dataset.limite || 0);
         if (!limite) return;
         video.addEventListener("timeupdate", () => {
           if (!video.paused && video.currentTime >= limite) {
             video.currentTime = limite;
             video.pause();
-            reproducir((videos.indexOf(video) + 1) % videos.length);
+            reproducir((indice + 1) % videos.length);
           }
         });
       });
 
+      if (contenedor && "IntersectionObserver" in window) {
+        visible = false;
+        new IntersectionObserver((entradas) => {
+          visible = entradas[0].isIntersecting;
+          const video = videos[activo];
+          if (visible) video.play().catch(() => {});
+          else if (!video.paused) video.pause();
+        }, { threshold: 0.25 }).observe(contenedor);
+      }
+
       reproducir(0);
+    })();
+
+    (() => {
+      const carrusel = document.querySelector(".hero-pagina__arte--galeria");
+      if (!carrusel) return;
+
+      const laminas = Array.from(carrusel.querySelectorAll(".hero-galeria__lamina"));
+      const puntos = Array.from(carrusel.querySelectorAll(".hero-galeria__punto"));
+      const anterior = carrusel.querySelector(".hero-galeria__flecha--anterior");
+      const siguiente = carrusel.querySelector(".hero-galeria__flecha--siguiente");
+      if (!laminas.length) return;
+
+      let activo = 0;
+      let temporizador = null;
+      let pausado = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const mostrar = (indice) => {
+        activo = (indice + laminas.length) % laminas.length;
+        laminas.forEach((lamina, i) => {
+          lamina.classList.toggle("hero-galeria__lamina--activa", i === activo);
+          lamina.setAttribute("aria-hidden", String(i !== activo));
+        });
+        puntos.forEach((punto, i) => {
+          punto.classList.toggle("hero-galeria__punto--activo", i === activo);
+          if (i === activo) punto.setAttribute("aria-current", "true");
+          else punto.removeAttribute("aria-current");
+        });
+      };
+
+      const detener = () => {
+        if (temporizador) window.clearInterval(temporizador);
+        temporizador = null;
+      };
+
+      const iniciar = () => {
+        detener();
+        if (pausado) return;
+        temporizador = window.setInterval(() => mostrar(activo + 1), 4000);
+      };
+
+      anterior?.addEventListener("click", () => { mostrar(activo - 1); iniciar(); });
+      siguiente?.addEventListener("click", () => { mostrar(activo + 1); iniciar(); });
+      puntos.forEach((punto, indice) => {
+        punto.addEventListener("click", () => { mostrar(indice); iniciar(); });
+      });
+
+      carrusel.addEventListener("mouseenter", detener);
+      carrusel.addEventListener("mouseleave", iniciar);
+      carrusel.addEventListener("focusin", detener);
+      carrusel.addEventListener("focusout", (evento) => {
+        if (!carrusel.contains(evento.relatedTarget)) iniciar();
+      });
+
+      mostrar(0);
+      iniciar();
+    })();
+
+    (() => {
+      const carrusel = document.querySelector(".identidad__carrusel");
+      const boton = document.querySelector(".identidad__pausa");
+      if (!carrusel || !boton) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      boton.addEventListener("click", () => {
+        const pausado = carrusel.classList.toggle("identidad__carrusel--pausado");
+        boton.setAttribute("aria-pressed", String(pausado));
+        boton.textContent = pausado ? "Reanudar" : "Pausar";
+      });
+    })();
+
+    // Menú lateral: oculto en el inicio, aparece al bajar y resalta la
+    // sección que se está viendo
+    (() => {
+      const menu = document.querySelector(".menu-lateral");
+      const enlaces = Array.from(document.querySelectorAll(".menu-lateral__enlace"));
+      if (!menu || !enlaces.length) return;
+
+      let mostrado = null;
+      const actualizarVisibilidad = () => {
+        const debeMostrarse = window.scrollY > 40;
+        if (debeMostrarse === mostrado) return;
+        mostrado = debeMostrarse;
+        menu.classList.toggle("menu-lateral--visible", debeMostrarse);
+      };
+      window.addEventListener("scroll", actualizarVisibilidad, { passive: true });
+      actualizarVisibilidad();
+
+      if (!("IntersectionObserver" in window)) return;
+      const secciones = enlaces
+        .map((enlace) => document.querySelector(enlace.getAttribute("href")))
+        .filter(Boolean);
+
+      const marcar = (id) => {
+        enlaces.forEach((enlace) => {
+          const activo = enlace.getAttribute("href") === "#" + id;
+          enlace.classList.toggle("menu-lateral__enlace--activo", activo);
+          if (activo) enlace.setAttribute("aria-current", "location");
+          else enlace.removeAttribute("aria-current");
+        });
+      };
+
+      const visibles = new Map();
+      const observer = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => visibles.set(entrada.target.id, entrada.isIntersecting));
+        const actual = secciones.find((seccion) => visibles.get(seccion.id));
+        if (actual) marcar(actual.id);
+      }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+      secciones.forEach((seccion) => observer.observe(seccion));
     })();
   </script>
 </body>

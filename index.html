@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="pagina-inicio">
@@ -24,11 +24,11 @@
         <a class="nav__enlace nav__enlace--activo" href="index.html" aria-current="page">Inicio</a>
         <a class="nav__enlace" href="servicios.html">Servicios</a>
         <a class="nav__enlace" href="nosotros.html">Nosotros</a>
-        <a class="nav__enlace" href="contacto.html">Contacto</a>
+        <a class="nav__enlace" href="planes.html">Planes</a>
       </nav>
       <span class="cabecera__etiqueta">Agencia creativa</span>
       <div class="cabecera__accion">
-        <a class="boton boton--azul boton--pequeno" href="contacto.html">Hablemos <img class="icono icono--diagonal" src="img/icon-arrow-up-right.svg" alt="" width="24" height="24"></a>
+        <a class="boton boton--azul boton--pequeno" href="planes.html">Ver planes <img class="icono icono--diagonal" src="img/icon-arrow-up-right.svg" alt="" width="24" height="24"></a>
       </div>
     </div>
   </header>
@@ -43,26 +43,12 @@
           <p class="hero__texto">En Oasis Promotions unimos estrategia, diseño y contenido para que tu marca conecte con las personas adecuadas.</p>
           <div class="hero__acciones">
             <a class="boton boton--azul" href="servicios.html">Ver servicios <img class="icono icono--diagonal" src="img/icon-arrow-up-right.svg" alt="" width="24" height="24"></a>
-            <a class="boton boton--contorno" href="contacto.html">Contáctanos <img class="icono icono--derecha" src="img/icon-arrow-right.svg" alt="" width="24" height="24"></a>
+            <a class="boton boton--contorno" href="planes.html">Ver planes <img class="icono icono--derecha" src="img/icon-arrow-right.svg" alt="" width="24" height="24"></a>
           </div>
         </div>
 
-        <div class="hero-arte anillos">
-          <span class="hero-arte__etiqueta">Oasis / Estudio creativo</span>
-          <div class="hero-arte__panel">
-            <img class="hero-arte__logo" src="img/logo-oasis-blanco.png" alt="Oasis Promotions" width="1664" height="676">
-            <p class="hero-arte__titulo" aria-hidden="true">
-              <span>Ideas que<br>conectan</span>
-              <span>Oasis<br>Promotions</span>
-              <span>HOLA</span>
-            </p>
-            <div class="hero-arte__pie">
-              <hr class="hero-arte__linea">
-              <p class="hero-arte__pie-texto">Estrategia / Contenido</p>
-            </div>
-          </div>
-          <span class="hero-arte__pastilla"><img class="icono" src="img/icon-content.svg" alt="" width="24" height="24">Contenido</span>
-          <span class="hero-arte__folio" aria-hidden="true">01 — 03</span>
+        <div class="hero-arte" aria-hidden="true">
+          <video class="hero-arte__video" src="visual/oasis-motion-1080x1080.webm" autoplay muted loop playsinline></video>
         </div>
       </div>
     </section>
@@ -84,14 +70,16 @@
             </div>
             <h3 class="tarjeta-servicio__titulo">Redes sociales</h3>
             <p class="tarjeta-servicio__texto">Estrategia, planificación y gestión para construir una presencia digital coherente.</p>
+            <a class="tarjeta__enlace" href="servicios.html#gestion-redes">Ver gestión de redes <img class="icono icono--derecha" src="img/icon-arrow-right.svg" alt="" width="24" height="24"></a>
           </li>
           <li class="tarjeta-servicio">
             <div class="tarjeta-servicio__top">
-              <span class="tarjeta__icono tarjeta__icono--amarillo"><img class="icono" src="img/icon-audiovisual.svg" alt="" width="24" height="24"></span>
+              <span class="tarjeta__icono"><img class="icono" src="img/icon-audiovisual.svg" alt="" width="24" height="24"></span>
               <span class="tarjeta-servicio__num">02</span>
             </div>
             <h3 class="tarjeta-servicio__titulo">Producción audiovisual</h3>
             <p class="tarjeta-servicio__texto">Fotografía y vídeo pensados para contar tu historia en el formato adecuado.</p>
+            <a class="tarjeta__enlace" href="servicios.html#produccion-audiovisual">Ver producción audiovisual <img class="icono icono--derecha" src="img/icon-arrow-right.svg" alt="" width="24" height="24"></a>
           </li>
           <li class="tarjeta-servicio">
             <div class="tarjeta-servicio__top">
@@ -100,6 +88,7 @@
             </div>
             <h3 class="tarjeta-servicio__titulo">Identidad de marca</h3>
             <p class="tarjeta-servicio__texto">Una manera reconocible de hablar y de verse, en cada punto de contacto.</p>
+            <a class="tarjeta__enlace" href="servicios.html#diseno-identidad">Ver identidad visual <img class="icono icono--derecha" src="img/icon-arrow-right.svg" alt="" width="24" height="24"></a>
           </li>
           <li class="tarjeta-servicio">
             <div class="tarjeta-servicio__top">
@@ -108,6 +97,7 @@
             </div>
             <h3 class="tarjeta-servicio__titulo">Marketing digital</h3>
             <p class="tarjeta-servicio__texto">Acciones alineadas con tus objetivos y con los canales adecuados para tu audiencia.</p>
+            <a class="tarjeta__enlace" href="servicios.html#estrategia-marketing">Ver estrategia de marketing <img class="icono icono--derecha" src="img/icon-arrow-right.svg" alt="" width="24" height="24"></a>
           </li>
         </ul>
       </div>
@@ -150,7 +140,7 @@
             <p class="etiqueta cta__etiqueta">Hablemos de tu proyecto</p>
             <h2 class="cta__titulo" id="cta-titulo">¿Qué quieres crear?</h2>
           </div>
-          <a class="boton boton--blanco" href="contacto.html">Ir a contacto <img class="icono icono--diagonal" src="img/icon-arrow-up-right.svg" alt="" width="24" height="24"></a>
+          <a class="boton boton--blanco" href="planes.html">Cuéntanos tu idea <img class="icono icono--diagonal" src="img/icon-arrow-up-right.svg" alt="" width="24" height="24"></a>
         </div>
       </div>
     </section>
@@ -163,17 +153,65 @@
           <a class="pie__logo" href="index.html" aria-label="Oasis Promotions, inicio">
             <img src="img/logo-oasis-blanco.png" alt="Oasis Promotions" width="1664" height="676">
           </a>
-          <p class="pie__nombre">Oasis Promotions</p>
         </div>
         <nav class="pie__nav" aria-label="Navegación del pie">
           <a href="index.html">Inicio</a>
           <a href="servicios.html">Servicios</a>
           <a href="nosotros.html">Nosotros</a>
-          <a href="contacto.html">Contacto</a>
+          <a href="planes.html">Planes</a>
         </nav>
       </div>
+
       <hr class="pie__linea">
-      <p class="pie__copy">© Oasis Promotions · Agencia de marketing</p>
+
+      <div class="pie__rejilla">
+        <section class="pie__contacto" aria-labelledby="pie-contacto-titulo">
+          <h2 class="etiqueta pie__titulo" id="pie-contacto-titulo">Contacto</h2>
+          <ul class="pie__canales">
+            <li class="pie__canal">
+              <span class="pie__canal-icono"><img class="icono" src="img/icon-mail.svg" alt="" width="24" height="24"></span>
+              <div class="pie__canal-datos">
+                <h3 class="pie__canal-nombre">Correo</h3>
+                <p class="pie__canal-texto">Para contarnos sobre tu proyecto.</p>
+                <p class="pie__canal-dato">Dato por confirmar</p>
+              </div>
+            </li>
+            <li class="pie__canal">
+              <span class="pie__canal-icono"><img class="icono" src="img/icon-phone.svg" alt="" width="24" height="24"></span>
+              <div class="pie__canal-datos">
+                <h3 class="pie__canal-nombre">Teléfono</h3>
+                <p class="pie__canal-texto">Para conversar directamente.</p>
+                <p class="pie__canal-dato">Dato por confirmar</p>
+              </div>
+            </li>
+            <li class="pie__canal">
+              <span class="pie__canal-icono"><img class="icono" src="img/icon-instagram.svg" alt="" width="24" height="24"></span>
+              <div class="pie__canal-datos">
+                <h3 class="pie__canal-nombre">Instagram</h3>
+                <p class="pie__canal-texto">Para conocer lo que hacemos.</p>
+                <p class="pie__canal-dato">Dato por confirmar</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="pie__marcas" aria-labelledby="pie-marcas-titulo">
+          <h2 class="etiqueta pie__titulo" id="pie-marcas-titulo">Marcas con las que colaboramos</h2>
+          <ul class="pie__logos">
+            <li><img src="img/logo-cliente-corem.jpg" alt="Logotipo de COREM" width="150" height="150" loading="lazy" decoding="async"></li>
+            <li><img src="img/logo-cliente-fajardo.jpg" alt="Logotipo de Fajardo" width="150" height="150" loading="lazy" decoding="async"></li>
+            <li><img src="img/logo-cliente-el-rapido-la-molienda.jpg" alt="Logotipo de El Rápido La Molienda" width="150" height="150" loading="lazy" decoding="async"></li>
+            <li><img src="img/logo-cliente-gym-alvarez.jpg" alt="Logotipo de Gym Álvarez" width="150" height="150" loading="lazy" decoding="async"></li>
+            <li><img src="img/logo-cliente-el-rincon-de-sofi.jpg" alt="Logotipo de El Rincón de Sofi" width="150" height="150" loading="lazy" decoding="async"></li>
+            <li><img src="img/logo-cliente-mirador-la-epoca.jpg" alt="Logotipo de Bar El Mirador La Época" width="150" height="150" loading="lazy" decoding="async"></li>
+            <li><img src="img/logo-cliente-liz-cafe.jpg" alt="Logotipo de Liz Café" width="150" height="150" loading="lazy" decoding="async"></li>
+            <li><img src="img/logo-cliente-reina-beatriz.jpg" alt="Logotipo de Reina Beatriz" width="150" height="150" loading="lazy" decoding="async"></li>
+          </ul>
+        </section>
+      </div>
+
+      <hr class="pie__linea">
+      <p class="pie__copy">© Oasis Promotions. Agencia de marketing.</p>
     </div>
   </footer>
 </body>
